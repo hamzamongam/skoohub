@@ -82,9 +82,13 @@ describe("AuthService", () => {
 					email: input.email,
 					name: input.name,
 					password: input.password,
-					role: "user",
 				},
 			});
+			// role must never be sent from sign-up; the server assigns the default
+			const call = vi.mocked(auth.api.signUpEmail).mock.calls[0][0] as {
+				body: Record<string, unknown>;
+			};
+			expect(call.body).not.toHaveProperty("role");
 			expect(result).toEqual({
 				success: true,
 				message: "Account created successfully",
@@ -194,6 +198,28 @@ describe("AuthService", () => {
 			vi.mocked(auth.api.getSession).mockResolvedValue(null);
 
 			await expect(service.me(headers)).rejects.toThrow(UnauthorizedError);
+		});
+	});
+
+	describe("verifyEmail", () => {
+		it("should verify the token with better-auth", async () => {
+			vi.mocked(auth.api.verifyEmail).mockResolvedValue({ status: true } as any);
+
+			const result = await service.verifyEmail("token-123");
+
+			expect(auth.api.verifyEmail).toHaveBeenCalledWith({
+				query: { token: "token-123" },
+			});
+			expect(result).toEqual(
+				expect.objectContaining({ message: "Email verified successfully" }),
+			);
+		});
+
+		it("should propagate an invalid/expired token error", async () => {
+			vi.mocked(auth.api.verifyEmail).mockRejectedValue(
+				new Error("invalid token"),
+			);
+			await expect(service.verifyEmail("bad")).rejects.toThrow("invalid token");
 		});
 	});
 

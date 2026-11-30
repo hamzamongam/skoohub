@@ -41,6 +41,9 @@ export const authRouter = os.router({
 	resetPassword: os.resetPassword.handler(async ({ input }) => {
 		return await authService.resetPassword(input.token, input.newPassword);
 	}),
+	verifyEmail: os.verifyEmail.handler(async ({ input }) => {
+		return await authService.verifyEmail(input.token);
+	}),
 	forgotPassword: os.forgotPassword.handler(async ({ input }) => {
 		return await authService.forgotPassword(input.email);
 	}),

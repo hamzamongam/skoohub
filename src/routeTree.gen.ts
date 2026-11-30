@@ -9,56 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TestRouteImport } from './routes/test'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as OnboardingRouteImport } from './routes/onboarding'
-import { Route as LinkSchoolRouteImport } from './routes/link-school'
-import { Route as ComingSoonRouteImport } from './routes/coming-soon'
-import { Route as AuthedRouteRouteImport } from './routes/_authed/route'
-import { Route as AuthRouteRouteImport } from './routes/_auth/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiSplatRouteImport } from './routes/api.$'
-import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as AuthRouteRouteImport } from './routes/_auth/route'
+import { Route as AuthedRouteRouteImport } from './routes/_authed/route'
+import { Route as ComingSoonRouteImport } from './routes/coming-soon'
+import { Route as LinkSchoolRouteImport } from './routes/link-school'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as TestRouteImport } from './routes/test'
 import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password'
+import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthedDashboardRouteRouteImport } from './routes/_authed/dashboard/route'
+import { Route as ApiSplatRouteImport } from './routes/api.$'
+import { Route as AuthVerifyEmailRouteImport } from './routes/auth/verify-email'
 import { Route as AuthedDashboardIndexRouteImport } from './routes/_authed/dashboard/index'
-import { Route as AuthInviteAcceptRouteImport } from './routes/auth/invite/accept'
-import { Route as ApiRpcSplatRouteImport } from './routes/api.rpc.$'
-import { Route as AuthedDashboardStudentsRouteRouteImport } from './routes/_authed/dashboard/students/route'
-import { Route as AuthedDashboardSettingsRouteRouteImport } from './routes/_authed/dashboard/settings/route'
-import { Route as AuthedDashboardExamsRouteRouteImport } from './routes/_authed/dashboard/exams/route'
 import { Route as AuthedDashboardBillingRouteRouteImport } from './routes/_authed/dashboard/billing/route'
-import { Route as AuthedDashboardStudentsIndexRouteImport } from './routes/_authed/dashboard/students/index'
-import { Route as AuthedDashboardSettingsIndexRouteImport } from './routes/_authed/dashboard/settings/index'
-import { Route as AuthedDashboardExamsIndexRouteImport } from './routes/_authed/dashboard/exams/index'
-import { Route as AuthedDashboardClassesIndexRouteImport } from './routes/_authed/dashboard/classes/index'
-import { Route as AuthedDashboardStudentsAttendanceRouteImport } from './routes/_authed/dashboard/students/attendance'
-import { Route as AuthedDashboardStudentsAddRouteImport } from './routes/_authed/dashboard/students/add'
-import { Route as AuthedDashboardExamsScoresRouteImport } from './routes/_authed/dashboard/exams/scores'
+import { Route as AuthedDashboardExamsRouteRouteImport } from './routes/_authed/dashboard/exams/route'
+import { Route as AuthedDashboardSettingsRouteRouteImport } from './routes/_authed/dashboard/settings/route'
+import { Route as AuthedDashboardStudentsRouteRouteImport } from './routes/_authed/dashboard/students/route'
+import { Route as ApiRpcSplatRouteImport } from './routes/api.rpc.$'
+import { Route as AuthInviteAcceptRouteImport } from './routes/auth/invite/accept'
 import { Route as AuthedDashboardBillingFeesRouteImport } from './routes/_authed/dashboard/billing/fees'
-import { Route as AuthedDashboardStudentsStudentIdIndexRouteImport } from './routes/_authed/dashboard/students/$studentId/index'
+import { Route as AuthedDashboardClassesIndexRouteImport } from './routes/_authed/dashboard/classes/index'
+import { Route as AuthedDashboardExamsIndexRouteImport } from './routes/_authed/dashboard/exams/index'
+import { Route as AuthedDashboardExamsScoresRouteImport } from './routes/_authed/dashboard/exams/scores'
+import { Route as AuthedDashboardSettingsIndexRouteImport } from './routes/_authed/dashboard/settings/index'
+import { Route as AuthedDashboardStudentsIndexRouteImport } from './routes/_authed/dashboard/students/index'
+import { Route as AuthedDashboardStudentsAddRouteImport } from './routes/_authed/dashboard/students/add'
+import { Route as AuthedDashboardStudentsAttendanceRouteImport } from './routes/_authed/dashboard/students/attendance'
 import { Route as AuthedDashboardBillingInvoicesIndexRouteImport } from './routes/_authed/dashboard/billing/invoices/index'
-import { Route as AuthedDashboardStudentsStudentIdEditRouteImport } from './routes/_authed/dashboard/students/$studentId/edit'
 import { Route as AuthedDashboardBillingInvoicesInvoiceIdRouteImport } from './routes/_authed/dashboard/billing/invoices/$invoiceId'
+import { Route as AuthedDashboardStudentsStudentIdIndexRouteImport } from './routes/_authed/dashboard/students/$studentId/index'
+import { Route as AuthedDashboardStudentsStudentIdEditRouteImport } from './routes/_authed/dashboard/students/$studentId/edit'
 
-const TestRoute = TestRouteImport.update({
-  id: '/test',
-  path: '/test',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OnboardingRoute = OnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LinkSchoolRoute = LinkSchoolRouteImport.update({
-  id: '/link-school',
-  path: '/link-school',
+const AuthedRouteRoute = AuthedRouteRouteImport.update({
+  id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComingSoonRoute = ComingSoonRouteImport.update({
@@ -66,32 +60,34 @@ const ComingSoonRoute = ComingSoonRouteImport.update({
   path: '/coming-soon',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedRouteRoute = AuthedRouteRouteImport.update({
-  id: '/_authed',
+const LinkSchoolRoute = LinkSchoolRouteImport.update({
+  id: '/link-school',
+  path: '/link-school',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRouteRoute = AuthRouteRouteImport.update({
-  id: '/_auth',
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiSplatRoute = ApiSplatRouteImport.update({
-  id: '/api/$',
-  path: '/api/$',
+const TestRoute = TestRouteImport.update({
+  id: '/test',
+  path: '/test',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthedDashboardRouteRoute = AuthedDashboardRouteRouteImport.update({
@@ -99,31 +95,25 @@ const AuthedDashboardRouteRoute = AuthedDashboardRouteRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthVerifyEmailRoute = AuthVerifyEmailRouteImport.update({
+  id: '/auth/verify-email',
+  path: '/auth/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedDashboardIndexRoute = AuthedDashboardIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthedDashboardRouteRoute,
 } as any)
-const AuthInviteAcceptRoute = AuthInviteAcceptRouteImport.update({
-  id: '/auth/invite/accept',
-  path: '/auth/invite/accept',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
-  id: '/api/rpc/$',
-  path: '/api/rpc/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthedDashboardStudentsRouteRoute =
-  AuthedDashboardStudentsRouteRouteImport.update({
-    id: '/students',
-    path: '/students',
-    getParentRoute: () => AuthedDashboardRouteRoute,
-  } as any)
-const AuthedDashboardSettingsRouteRoute =
-  AuthedDashboardSettingsRouteRouteImport.update({
-    id: '/settings',
-    path: '/settings',
+const AuthedDashboardBillingRouteRoute =
+  AuthedDashboardBillingRouteRouteImport.update({
+    id: '/billing',
+    path: '/billing',
     getParentRoute: () => AuthedDashboardRouteRoute,
   } as any)
 const AuthedDashboardExamsRouteRoute =
@@ -132,29 +122,33 @@ const AuthedDashboardExamsRouteRoute =
     path: '/exams',
     getParentRoute: () => AuthedDashboardRouteRoute,
   } as any)
-const AuthedDashboardBillingRouteRoute =
-  AuthedDashboardBillingRouteRouteImport.update({
-    id: '/billing',
-    path: '/billing',
+const AuthedDashboardSettingsRouteRoute =
+  AuthedDashboardSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
     getParentRoute: () => AuthedDashboardRouteRoute,
   } as any)
-const AuthedDashboardStudentsIndexRoute =
-  AuthedDashboardStudentsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthedDashboardStudentsRouteRoute,
+const AuthedDashboardStudentsRouteRoute =
+  AuthedDashboardStudentsRouteRouteImport.update({
+    id: '/students',
+    path: '/students',
+    getParentRoute: () => AuthedDashboardRouteRoute,
   } as any)
-const AuthedDashboardSettingsIndexRoute =
-  AuthedDashboardSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthedDashboardSettingsRouteRoute,
-  } as any)
-const AuthedDashboardExamsIndexRoute =
-  AuthedDashboardExamsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthedDashboardExamsRouteRoute,
+const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
+  id: '/api/rpc/$',
+  path: '/api/rpc/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthInviteAcceptRoute = AuthInviteAcceptRouteImport.update({
+  id: '/auth/invite/accept',
+  path: '/auth/invite/accept',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedDashboardBillingFeesRoute =
+  AuthedDashboardBillingFeesRouteImport.update({
+    id: '/fees',
+    path: '/fees',
+    getParentRoute: () => AuthedDashboardBillingRouteRoute,
   } as any)
 const AuthedDashboardClassesIndexRoute =
   AuthedDashboardClassesIndexRouteImport.update({
@@ -162,10 +156,28 @@ const AuthedDashboardClassesIndexRoute =
     path: '/classes/',
     getParentRoute: () => AuthedDashboardRouteRoute,
   } as any)
-const AuthedDashboardStudentsAttendanceRoute =
-  AuthedDashboardStudentsAttendanceRouteImport.update({
-    id: '/attendance',
-    path: '/attendance',
+const AuthedDashboardExamsIndexRoute =
+  AuthedDashboardExamsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthedDashboardExamsRouteRoute,
+  } as any)
+const AuthedDashboardExamsScoresRoute =
+  AuthedDashboardExamsScoresRouteImport.update({
+    id: '/scores',
+    path: '/scores',
+    getParentRoute: () => AuthedDashboardExamsRouteRoute,
+  } as any)
+const AuthedDashboardSettingsIndexRoute =
+  AuthedDashboardSettingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthedDashboardSettingsRouteRoute,
+  } as any)
+const AuthedDashboardStudentsIndexRoute =
+  AuthedDashboardStudentsIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => AuthedDashboardStudentsRouteRoute,
   } as any)
 const AuthedDashboardStudentsAddRoute =
@@ -174,22 +186,10 @@ const AuthedDashboardStudentsAddRoute =
     path: '/add',
     getParentRoute: () => AuthedDashboardStudentsRouteRoute,
   } as any)
-const AuthedDashboardExamsScoresRoute =
-  AuthedDashboardExamsScoresRouteImport.update({
-    id: '/scores',
-    path: '/scores',
-    getParentRoute: () => AuthedDashboardExamsRouteRoute,
-  } as any)
-const AuthedDashboardBillingFeesRoute =
-  AuthedDashboardBillingFeesRouteImport.update({
-    id: '/fees',
-    path: '/fees',
-    getParentRoute: () => AuthedDashboardBillingRouteRoute,
-  } as any)
-const AuthedDashboardStudentsStudentIdIndexRoute =
-  AuthedDashboardStudentsStudentIdIndexRouteImport.update({
-    id: '/$studentId/',
-    path: '/$studentId/',
+const AuthedDashboardStudentsAttendanceRoute =
+  AuthedDashboardStudentsAttendanceRouteImport.update({
+    id: '/attendance',
+    path: '/attendance',
     getParentRoute: () => AuthedDashboardStudentsRouteRoute,
   } as any)
 const AuthedDashboardBillingInvoicesIndexRoute =
@@ -198,17 +198,23 @@ const AuthedDashboardBillingInvoicesIndexRoute =
     path: '/invoices/',
     getParentRoute: () => AuthedDashboardBillingRouteRoute,
   } as any)
-const AuthedDashboardStudentsStudentIdEditRoute =
-  AuthedDashboardStudentsStudentIdEditRouteImport.update({
-    id: '/$studentId/edit',
-    path: '/$studentId/edit',
-    getParentRoute: () => AuthedDashboardStudentsRouteRoute,
-  } as any)
 const AuthedDashboardBillingInvoicesInvoiceIdRoute =
   AuthedDashboardBillingInvoicesInvoiceIdRouteImport.update({
     id: '/invoices/$invoiceId',
     path: '/invoices/$invoiceId',
     getParentRoute: () => AuthedDashboardBillingRouteRoute,
+  } as any)
+const AuthedDashboardStudentsStudentIdIndexRoute =
+  AuthedDashboardStudentsStudentIdIndexRouteImport.update({
+    id: '/$studentId/',
+    path: '/$studentId/',
+    getParentRoute: () => AuthedDashboardStudentsRouteRoute,
+  } as any)
+const AuthedDashboardStudentsStudentIdEditRoute =
+  AuthedDashboardStudentsStudentIdEditRouteImport.update({
+    id: '/$studentId/edit',
+    path: '/$studentId/edit',
+    getParentRoute: () => AuthedDashboardStudentsRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -222,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/api/$': typeof ApiSplatRoute
+  '/auth/verify-email': typeof AuthVerifyEmailRoute
   '/dashboard/billing': typeof AuthedDashboardBillingRouteRouteWithChildren
   '/dashboard/exams': typeof AuthedDashboardExamsRouteRouteWithChildren
   '/dashboard/settings': typeof AuthedDashboardSettingsRouteRouteWithChildren
@@ -252,6 +259,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/api/$': typeof ApiSplatRoute
+  '/auth/verify-email': typeof AuthVerifyEmailRoute
   '/dashboard/billing': typeof AuthedDashboardBillingRouteRouteWithChildren
   '/api/rpc/$': typeof ApiRpcSplatRoute
   '/auth/invite/accept': typeof AuthInviteAcceptRoute
@@ -283,6 +291,7 @@ export interface FileRoutesById {
   '/_auth/forgot-password': typeof AuthForgotPasswordRoute
   '/_auth/login': typeof AuthLoginRoute
   '/api/$': typeof ApiSplatRoute
+  '/auth/verify-email': typeof AuthVerifyEmailRoute
   '/_authed/dashboard/billing': typeof AuthedDashboardBillingRouteRouteWithChildren
   '/_authed/dashboard/exams': typeof AuthedDashboardExamsRouteRouteWithChildren
   '/_authed/dashboard/settings': typeof AuthedDashboardSettingsRouteRouteWithChildren
@@ -316,6 +325,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/api/$'
+    | '/auth/verify-email'
     | '/dashboard/billing'
     | '/dashboard/exams'
     | '/dashboard/settings'
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/api/$'
+    | '/auth/verify-email'
     | '/dashboard/billing'
     | '/api/rpc/$'
     | '/auth/invite/accept'
@@ -376,6 +387,7 @@ export interface FileRouteTypes {
     | '/_auth/forgot-password'
     | '/_auth/login'
     | '/api/$'
+    | '/auth/verify-email'
     | '/_authed/dashboard/billing'
     | '/_authed/dashboard/exams'
     | '/_authed/dashboard/settings'
@@ -407,52 +419,18 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   TestRoute: typeof TestRoute
   ApiSplatRoute: typeof ApiSplatRoute
+  AuthVerifyEmailRoute: typeof AuthVerifyEmailRoute
   ApiRpcSplatRoute: typeof ApiRpcSplatRoute
   AuthInviteAcceptRoute: typeof AuthInviteAcceptRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/test': {
-      id: '/test'
-      path: '/test'
-      fullPath: '/test'
-      preLoaderRoute: typeof TestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onboarding': {
-      id: '/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof OnboardingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/link-school': {
-      id: '/link-school'
-      path: '/link-school'
-      fullPath: '/link-school'
-      preLoaderRoute: typeof LinkSchoolRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/coming-soon': {
-      id: '/coming-soon'
-      path: '/coming-soon'
-      fullPath: '/coming-soon'
-      preLoaderRoute: typeof ComingSoonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authed': {
-      id: '/_authed'
-      path: ''
+    '/': {
+      id: '/'
+      path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AuthedRouteRouteImport
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth': {
@@ -462,32 +440,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
+    '/_authed': {
+      id: '/_authed'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AuthedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/$': {
-      id: '/api/$'
-      path: '/api/$'
-      fullPath: '/api/$'
-      preLoaderRoute: typeof ApiSplatRouteImport
+    '/coming-soon': {
+      id: '/coming-soon'
+      path: '/coming-soon'
+      fullPath: '/coming-soon'
+      preLoaderRoute: typeof ComingSoonRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/login': {
-      id: '/_auth/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof AuthRouteRoute
+    '/link-school': {
+      id: '/link-school'
+      path: '/link-school'
+      fullPath: '/link-school'
+      preLoaderRoute: typeof LinkSchoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test': {
+      id: '/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TestRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_auth/forgot-password': {
       id: '/_auth/forgot-password'
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_auth/login': {
+      id: '/_auth/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRouteRoute
     }
     '/_authed/dashboard': {
@@ -497,46 +503,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardRouteRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/verify-email': {
+      id: '/auth/verify-email'
+      path: '/auth/verify-email'
+      fullPath: '/auth/verify-email'
+      preLoaderRoute: typeof AuthVerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authed/dashboard/': {
       id: '/_authed/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof AuthedDashboardIndexRouteImport
-      parentRoute: typeof AuthedDashboardRouteRoute
-    }
-    '/auth/invite/accept': {
-      id: '/auth/invite/accept'
-      path: '/auth/invite/accept'
-      fullPath: '/auth/invite/accept'
-      preLoaderRoute: typeof AuthInviteAcceptRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/rpc/$': {
-      id: '/api/rpc/$'
-      path: '/api/rpc/$'
-      fullPath: '/api/rpc/$'
-      preLoaderRoute: typeof ApiRpcSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authed/dashboard/students': {
-      id: '/_authed/dashboard/students'
-      path: '/students'
-      fullPath: '/dashboard/students'
-      preLoaderRoute: typeof AuthedDashboardStudentsRouteRouteImport
-      parentRoute: typeof AuthedDashboardRouteRoute
-    }
-    '/_authed/dashboard/settings': {
-      id: '/_authed/dashboard/settings'
-      path: '/settings'
-      fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof AuthedDashboardSettingsRouteRouteImport
-      parentRoute: typeof AuthedDashboardRouteRoute
-    }
-    '/_authed/dashboard/exams': {
-      id: '/_authed/dashboard/exams'
-      path: '/exams'
-      fullPath: '/dashboard/exams'
-      preLoaderRoute: typeof AuthedDashboardExamsRouteRouteImport
       parentRoute: typeof AuthedDashboardRouteRoute
     }
     '/_authed/dashboard/billing': {
@@ -546,26 +531,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardBillingRouteRouteImport
       parentRoute: typeof AuthedDashboardRouteRoute
     }
-    '/_authed/dashboard/students/': {
-      id: '/_authed/dashboard/students/'
-      path: '/'
-      fullPath: '/dashboard/students/'
-      preLoaderRoute: typeof AuthedDashboardStudentsIndexRouteImport
-      parentRoute: typeof AuthedDashboardStudentsRouteRoute
+    '/_authed/dashboard/exams': {
+      id: '/_authed/dashboard/exams'
+      path: '/exams'
+      fullPath: '/dashboard/exams'
+      preLoaderRoute: typeof AuthedDashboardExamsRouteRouteImport
+      parentRoute: typeof AuthedDashboardRouteRoute
     }
-    '/_authed/dashboard/settings/': {
-      id: '/_authed/dashboard/settings/'
-      path: '/'
-      fullPath: '/dashboard/settings/'
-      preLoaderRoute: typeof AuthedDashboardSettingsIndexRouteImport
-      parentRoute: typeof AuthedDashboardSettingsRouteRoute
+    '/_authed/dashboard/settings': {
+      id: '/_authed/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof AuthedDashboardSettingsRouteRouteImport
+      parentRoute: typeof AuthedDashboardRouteRoute
     }
-    '/_authed/dashboard/exams/': {
-      id: '/_authed/dashboard/exams/'
-      path: '/'
-      fullPath: '/dashboard/exams/'
-      preLoaderRoute: typeof AuthedDashboardExamsIndexRouteImport
-      parentRoute: typeof AuthedDashboardExamsRouteRoute
+    '/_authed/dashboard/students': {
+      id: '/_authed/dashboard/students'
+      path: '/students'
+      fullPath: '/dashboard/students'
+      preLoaderRoute: typeof AuthedDashboardStudentsRouteRouteImport
+      parentRoute: typeof AuthedDashboardRouteRoute
+    }
+    '/api/rpc/$': {
+      id: '/api/rpc/$'
+      path: '/api/rpc/$'
+      fullPath: '/api/rpc/$'
+      preLoaderRoute: typeof ApiRpcSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/invite/accept': {
+      id: '/auth/invite/accept'
+      path: '/auth/invite/accept'
+      fullPath: '/auth/invite/accept'
+      preLoaderRoute: typeof AuthInviteAcceptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authed/dashboard/billing/fees': {
+      id: '/_authed/dashboard/billing/fees'
+      path: '/fees'
+      fullPath: '/dashboard/billing/fees'
+      preLoaderRoute: typeof AuthedDashboardBillingFeesRouteImport
+      parentRoute: typeof AuthedDashboardBillingRouteRoute
     }
     '/_authed/dashboard/classes/': {
       id: '/_authed/dashboard/classes/'
@@ -574,11 +580,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardClassesIndexRouteImport
       parentRoute: typeof AuthedDashboardRouteRoute
     }
-    '/_authed/dashboard/students/attendance': {
-      id: '/_authed/dashboard/students/attendance'
-      path: '/attendance'
-      fullPath: '/dashboard/students/attendance'
-      preLoaderRoute: typeof AuthedDashboardStudentsAttendanceRouteImport
+    '/_authed/dashboard/exams/': {
+      id: '/_authed/dashboard/exams/'
+      path: '/'
+      fullPath: '/dashboard/exams/'
+      preLoaderRoute: typeof AuthedDashboardExamsIndexRouteImport
+      parentRoute: typeof AuthedDashboardExamsRouteRoute
+    }
+    '/_authed/dashboard/exams/scores': {
+      id: '/_authed/dashboard/exams/scores'
+      path: '/scores'
+      fullPath: '/dashboard/exams/scores'
+      preLoaderRoute: typeof AuthedDashboardExamsScoresRouteImport
+      parentRoute: typeof AuthedDashboardExamsRouteRoute
+    }
+    '/_authed/dashboard/settings/': {
+      id: '/_authed/dashboard/settings/'
+      path: '/'
+      fullPath: '/dashboard/settings/'
+      preLoaderRoute: typeof AuthedDashboardSettingsIndexRouteImport
+      parentRoute: typeof AuthedDashboardSettingsRouteRoute
+    }
+    '/_authed/dashboard/students/': {
+      id: '/_authed/dashboard/students/'
+      path: '/'
+      fullPath: '/dashboard/students/'
+      preLoaderRoute: typeof AuthedDashboardStudentsIndexRouteImport
       parentRoute: typeof AuthedDashboardStudentsRouteRoute
     }
     '/_authed/dashboard/students/add': {
@@ -588,25 +615,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardStudentsAddRouteImport
       parentRoute: typeof AuthedDashboardStudentsRouteRoute
     }
-    '/_authed/dashboard/exams/scores': {
-      id: '/_authed/dashboard/exams/scores'
-      path: '/scores'
-      fullPath: '/dashboard/exams/scores'
-      preLoaderRoute: typeof AuthedDashboardExamsScoresRouteImport
-      parentRoute: typeof AuthedDashboardExamsRouteRoute
-    }
-    '/_authed/dashboard/billing/fees': {
-      id: '/_authed/dashboard/billing/fees'
-      path: '/fees'
-      fullPath: '/dashboard/billing/fees'
-      preLoaderRoute: typeof AuthedDashboardBillingFeesRouteImport
-      parentRoute: typeof AuthedDashboardBillingRouteRoute
-    }
-    '/_authed/dashboard/students/$studentId/': {
-      id: '/_authed/dashboard/students/$studentId/'
-      path: '/$studentId'
-      fullPath: '/dashboard/students/$studentId/'
-      preLoaderRoute: typeof AuthedDashboardStudentsStudentIdIndexRouteImport
+    '/_authed/dashboard/students/attendance': {
+      id: '/_authed/dashboard/students/attendance'
+      path: '/attendance'
+      fullPath: '/dashboard/students/attendance'
+      preLoaderRoute: typeof AuthedDashboardStudentsAttendanceRouteImport
       parentRoute: typeof AuthedDashboardStudentsRouteRoute
     }
     '/_authed/dashboard/billing/invoices/': {
@@ -616,19 +629,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDashboardBillingInvoicesIndexRouteImport
       parentRoute: typeof AuthedDashboardBillingRouteRoute
     }
-    '/_authed/dashboard/students/$studentId/edit': {
-      id: '/_authed/dashboard/students/$studentId/edit'
-      path: '/$studentId/edit'
-      fullPath: '/dashboard/students/$studentId/edit'
-      preLoaderRoute: typeof AuthedDashboardStudentsStudentIdEditRouteImport
-      parentRoute: typeof AuthedDashboardStudentsRouteRoute
-    }
     '/_authed/dashboard/billing/invoices/$invoiceId': {
       id: '/_authed/dashboard/billing/invoices/$invoiceId'
       path: '/invoices/$invoiceId'
       fullPath: '/dashboard/billing/invoices/$invoiceId'
       preLoaderRoute: typeof AuthedDashboardBillingInvoicesInvoiceIdRouteImport
       parentRoute: typeof AuthedDashboardBillingRouteRoute
+    }
+    '/_authed/dashboard/students/$studentId/': {
+      id: '/_authed/dashboard/students/$studentId/'
+      path: '/$studentId'
+      fullPath: '/dashboard/students/$studentId/'
+      preLoaderRoute: typeof AuthedDashboardStudentsStudentIdIndexRouteImport
+      parentRoute: typeof AuthedDashboardStudentsRouteRoute
+    }
+    '/_authed/dashboard/students/$studentId/edit': {
+      id: '/_authed/dashboard/students/$studentId/edit'
+      path: '/$studentId/edit'
+      fullPath: '/dashboard/students/$studentId/edit'
+      preLoaderRoute: typeof AuthedDashboardStudentsStudentIdEditRouteImport
+      parentRoute: typeof AuthedDashboardStudentsRouteRoute
     }
   }
 }
@@ -768,6 +788,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   TestRoute: TestRoute,
   ApiSplatRoute: ApiSplatRoute,
+  AuthVerifyEmailRoute: AuthVerifyEmailRoute,
   ApiRpcSplatRoute: ApiRpcSplatRoute,
   AuthInviteAcceptRoute: AuthInviteAcceptRoute,
 }

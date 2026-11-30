@@ -37,6 +37,7 @@ vi.mock("@/server/auth", () => ({
 			signUpEmail: vi.fn(),
 			getSession: vi.fn(),
 			requestPasswordReset: vi.fn(),
+			verifyEmail: vi.fn(),
 		},
 	},
 }));
