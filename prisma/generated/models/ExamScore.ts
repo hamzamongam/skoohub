@@ -206,7 +206,7 @@ export type ExamScoreGroupByOutputType = {
   _max: ExamScoreMaxAggregateOutputType | null
 }
 
-type GetExamScoreGroupByPayload<T extends ExamScoreGroupByArgs> = Prisma.PrismaPromise<
+export type GetExamScoreGroupByPayload<T extends ExamScoreGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<ExamScoreGroupByOutputType, T['by']> &
       {
@@ -1374,6 +1374,11 @@ export type ExamScoreFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Skip the first `n` ExamScores.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of ExamScores.
+   */
   distinct?: Prisma.ExamScoreScalarFieldEnum | Prisma.ExamScoreScalarFieldEnum[]
 }
 

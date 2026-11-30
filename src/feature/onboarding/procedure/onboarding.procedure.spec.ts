@@ -9,9 +9,11 @@ describe("onboardingRouter", () => {
 	it("should call onboardingService.setupAcademicStructure in the setupAcademicStructure handler", async () => {
 		const mockSetup = vi.fn();
 		vi.doMock("../services/onboarding.service", () => ({
-			OnboardingService: vi.fn().mockImplementation(() => ({
-				setupAcademicStructure: mockSetup,
-			})),
+			OnboardingService: vi.fn().mockImplementation(function () {
+				return {
+					setupAcademicStructure: mockSetup,
+				};
+			}),
 		}));
 
 		const { onboardingRouter } = await import("./onboarding.router");
@@ -46,9 +48,11 @@ describe("onboardingRouter", () => {
 	it("should call onboardingService.setupClasses in the setupClasses handler", async () => {
 		const mockSetup = vi.fn();
 		vi.doMock("../services/onboarding.service", () => ({
-			OnboardingService: vi.fn().mockImplementation(() => ({
-				setupClasses: mockSetup,
-			})),
+			OnboardingService: vi.fn().mockImplementation(function () {
+				return {
+					setupClasses: mockSetup,
+				};
+			}),
 		}));
 
 		const { onboardingRouter } = await import("./onboarding.router");
@@ -72,9 +76,11 @@ describe("onboardingRouter", () => {
 	it("should call onboardingService.inviteStaff in the inviteStaff handler", async () => {
 		const mockInvite = vi.fn();
 		vi.doMock("../services/onboarding.service", () => ({
-			OnboardingService: vi.fn().mockImplementation(() => ({
-				inviteStaff: mockInvite,
-			})),
+			OnboardingService: vi.fn().mockImplementation(function () {
+				return {
+					inviteStaff: mockInvite,
+				};
+			}),
 		}));
 
 		const { onboardingRouter } = await import("./onboarding.router");

@@ -9,9 +9,11 @@ describe("schoolRouter", () => {
 	it("should call schoolService.create in the create handler", async () => {
 		const mockCreate = vi.fn();
 		vi.doMock("../services/school.service", () => ({
-			SchoolService: vi.fn().mockImplementation(() => ({
-				create: mockCreate,
-			})),
+			SchoolService: vi.fn().mockImplementation(function () {
+				return {
+					create: mockCreate,
+				};
+			}),
 		}));
 
 		const { schoolRouter } = await import("./school.router");
@@ -38,9 +40,11 @@ describe("schoolRouter", () => {
 	it("should call schoolService.getById in the get handler", async () => {
 		const mockGetById = vi.fn();
 		vi.doMock("../services/school.service", () => ({
-			SchoolService: vi.fn().mockImplementation(() => ({
-				getById: mockGetById,
-			})),
+			SchoolService: vi.fn().mockImplementation(function () {
+				return {
+					getById: mockGetById,
+				};
+			}),
 		}));
 
 		const { schoolRouter } = await import("./school.router");

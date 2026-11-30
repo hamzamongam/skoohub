@@ -206,7 +206,7 @@ export type FeeCategoryGroupByOutputType = {
   _max: FeeCategoryMaxAggregateOutputType | null
 }
 
-type GetFeeCategoryGroupByPayload<T extends FeeCategoryGroupByArgs> = Prisma.PrismaPromise<
+export type GetFeeCategoryGroupByPayload<T extends FeeCategoryGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<FeeCategoryGroupByOutputType, T['by']> &
       {
@@ -1357,6 +1357,11 @@ export type FeeCategoryFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Skip the first `n` FeeCategories.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of FeeCategories.
+   */
   distinct?: Prisma.FeeCategoryScalarFieldEnum | Prisma.FeeCategoryScalarFieldEnum[]
 }
 

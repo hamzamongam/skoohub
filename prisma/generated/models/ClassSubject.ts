@@ -151,7 +151,7 @@ export type ClassSubjectGroupByOutputType = {
   _max: ClassSubjectMaxAggregateOutputType | null
 }
 
-type GetClassSubjectGroupByPayload<T extends ClassSubjectGroupByArgs> = Prisma.PrismaPromise<
+export type GetClassSubjectGroupByPayload<T extends ClassSubjectGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<ClassSubjectGroupByOutputType, T['by']> &
       {
@@ -1322,6 +1322,11 @@ export type ClassSubjectFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Skip the first `n` ClassSubjects.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of ClassSubjects.
+   */
   distinct?: Prisma.ClassSubjectScalarFieldEnum | Prisma.ClassSubjectScalarFieldEnum[]
 }
 

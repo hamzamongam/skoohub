@@ -10,7 +10,7 @@ import { Toaster } from "sonner";
 import type { AuthSession } from "@/feature/auth/auth.functions";
 import { userQueryOptions } from "@/feature/auth/auth.functions";
 import { AuthProvider } from "@/feature/auth/provider/auth.provider";
-import { siteStatusQueryOptions } from "@/feature/site/site.server";
+import { siteStatusQueryOptions } from "@/feature/site/site.functions";
 import { ThemeProvider } from "../components/providers/ThemeProvider";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";

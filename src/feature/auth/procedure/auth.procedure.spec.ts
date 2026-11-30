@@ -9,9 +9,11 @@ describe("authRouter", () => {
 	it("should call authService.login in the login handler", async () => {
 		const mockLogin = vi.fn();
 		vi.doMock("../services/auth.service", () => ({
-			AuthService: vi.fn().mockImplementation(() => ({
-				login: mockLogin,
-			})),
+			AuthService: vi.fn().mockImplementation(function () {
+				return {
+					login: mockLogin,
+				};
+			}),
 		}));
 
 		const { authRouter } = await import("./auth.router");
@@ -38,9 +40,11 @@ describe("authRouter", () => {
 	it("should call authService.signUp in the signUp handler", async () => {
 		const mockSignUp = vi.fn();
 		vi.doMock("../services/auth.service", () => ({
-			AuthService: vi.fn().mockImplementation(() => ({
-				signUp: mockSignUp,
-			})),
+			AuthService: vi.fn().mockImplementation(function () {
+				return {
+					signUp: mockSignUp,
+				};
+			}),
 		}));
 
 		const { authRouter } = await import("./auth.router");
@@ -71,9 +75,11 @@ describe("authRouter", () => {
 	it("should call authService.createSchoolProfile in the createSchoolProfile handler", async () => {
 		const mockCreateProfile = vi.fn();
 		vi.doMock("../services/auth.service", () => ({
-			AuthService: vi.fn().mockImplementation(() => ({
-				createSchoolProfile: mockCreateProfile,
-			})),
+			AuthService: vi.fn().mockImplementation(function () {
+				return {
+					createSchoolProfile: mockCreateProfile,
+				};
+			}),
 		}));
 
 		const { authRouter } = await import("./auth.router");
@@ -101,9 +107,11 @@ describe("authRouter", () => {
 	it("should call authService.me in the me handler", async () => {
 		const mockMe = vi.fn();
 		vi.doMock("../services/auth.service", () => ({
-			AuthService: vi.fn().mockImplementation(() => ({
-				me: mockMe,
-			})),
+			AuthService: vi.fn().mockImplementation(function () {
+				return {
+					me: mockMe,
+				};
+			}),
 		}));
 
 		const { authRouter } = await import("./auth.router");
@@ -130,9 +138,11 @@ describe("authRouter", () => {
 	it("should call authService.forgotPassword in the forgotPassword handler", async () => {
 		const mockForgotPassword = vi.fn();
 		vi.doMock("../services/auth.service", () => ({
-			AuthService: vi.fn().mockImplementation(() => ({
-				forgotPassword: mockForgotPassword,
-			})),
+			AuthService: vi.fn().mockImplementation(function () {
+				return {
+					forgotPassword: mockForgotPassword,
+				};
+			}),
 		}));
 
 		const { authRouter } = await import("./auth.router");

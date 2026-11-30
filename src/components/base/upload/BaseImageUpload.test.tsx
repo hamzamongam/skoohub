@@ -2,11 +2,11 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { uploadStudentImage } from "@/feature/upload/upload.server";
+import { uploadStudentImage } from "@/feature/upload/upload.functions";
 import { BaseImageUpload } from "./BaseImageUpload";
 
 // Mock the server action
-vi.mock("@/feature/upload/upload.server", () => ({
+vi.mock("@/feature/upload/upload.functions", () => ({
 	uploadStudentImage: vi.fn(),
 }));
 

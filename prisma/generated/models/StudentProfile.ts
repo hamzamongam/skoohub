@@ -270,7 +270,7 @@ export type StudentProfileGroupByOutputType = {
   _max: StudentProfileMaxAggregateOutputType | null
 }
 
-type GetStudentProfileGroupByPayload<T extends StudentProfileGroupByArgs> = Prisma.PrismaPromise<
+export type GetStudentProfileGroupByPayload<T extends StudentProfileGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<StudentProfileGroupByOutputType, T['by']> &
       {
@@ -2354,6 +2354,11 @@ export type StudentProfileFindManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Skip the first `n` StudentProfiles.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of StudentProfiles.
+   */
   distinct?: Prisma.StudentProfileScalarFieldEnum | Prisma.StudentProfileScalarFieldEnum[]
 }
 
