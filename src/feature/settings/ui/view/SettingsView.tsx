@@ -1,4 +1,4 @@
-import React from "react";
+
 import { PageLayout } from "@/components/layout/page-layout";
 import ChangePasswordForm from "@/feature/auth/ui/components/ChangePasswordForm";
 

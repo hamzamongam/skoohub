@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "@tanstack/react-router";
-import { ArrowLeft, Calendar, CreditCard, DollarSign, FileText, History, Info, Plus } from "lucide-react";
+import { ArrowLeft, Calendar, DollarSign, FileText, History, Info, Plus } from "lucide-react";
 import { type FC, useState } from "react";
 import { toast } from "sonner";
 import { BaseButton } from "@/components/base/button";
@@ -44,7 +44,7 @@ export const InvoiceDetailsView: FC = () => {
 					queryKey: orpc.billing.getInvoiceDetails.queryKey({ input: { id: invoiceId } }),
 				});
 				queryClient.invalidateQueries({
-					queryKey: orpc.billing.listInvoices.queryKey(),
+					queryKey: orpc.billing.listInvoices.key(),
 				});
 			},
 		}),

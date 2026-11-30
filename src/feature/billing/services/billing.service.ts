@@ -95,7 +95,15 @@ export class BillingService {
 		// Identify target students
 		let studentIds: string[] = [];
 		if (input.studentId) {
-			studentIds = [input.studentId];
+			// The UI sends the student's user id; invoices reference StudentProfile.id
+			const profile = await this.repo.findStudentProfileByUserId(
+				schoolId,
+				input.studentId,
+			);
+			if (!profile) {
+				throw new NotFoundError("Student not found or access denied");
+			}
+			studentIds = [profile.id];
 		} else if (input.classId) {
 			const classStudents = await this.repo.findStudentsInClass(
 				schoolId,

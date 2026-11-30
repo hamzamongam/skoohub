@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { DollarSign, Layers, Plus, Trash2 } from "lucide-react";
+import { DollarSign, Plus, Trash2 } from "lucide-react";
 import { type FC, useState } from "react";
 import { toast } from "sonner";
 import { BaseButton } from "@/components/base/button";

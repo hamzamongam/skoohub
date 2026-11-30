@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Calendar, DollarSign, Eye, Filter, Plus, Receipt } from "lucide-react";
+import { Calendar, Eye, Filter, Plus, } from "lucide-react";
 import { type FC, useState } from "react";
 import { toast } from "sonner";
 import { BaseButton } from "@/components/base/button";
@@ -70,7 +70,7 @@ export const InvoiceListView: FC = () => {
 				setDueDate("");
 				setSelectedCategoryIds([]);
 				queryClient.invalidateQueries({
-					queryKey: orpc.billing.listInvoices.queryKey(),
+					queryKey: orpc.billing.listInvoices.key(),
 				});
 			},
 		}),
@@ -253,7 +253,8 @@ export const InvoiceListView: FC = () => {
 										</td>
 										<td className="py-4 px-6 text-center">
 											<Link
-												to={`/dashboard/billing/invoices/${inv.id}`}
+												to="/dashboard/billing/invoices/$invoiceId"
+												params={{ invoiceId: inv.id }}
 												className="inline-flex items-center gap-1.5 text-xs font-medium text-violet-600 hover:text-violet-800 transition-colors"
 											>
 												<Eye className="h-3.5 w-3.5" />

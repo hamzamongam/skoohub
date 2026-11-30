@@ -287,7 +287,8 @@ describe("ExamService", () => {
 
 			const result = await service.listSubjects(schoolId);
 
-			expect(mockFindOrCreate).toHaveBeenCalled();
+			// Must be scoped to the caller's school
+			expect(mockFindOrCreate).toHaveBeenCalledWith(schoolId);
 			expect(result).toEqual(mockSubjects);
 		});
 	});

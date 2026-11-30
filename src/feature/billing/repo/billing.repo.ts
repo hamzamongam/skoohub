@@ -172,6 +172,17 @@ export class BillingRepository {
 	}
 
 	/**
+	 * Resolves a student's user id (what the student API exposes as `id`) to their
+	 * StudentProfile, scoped to the school so one school can't bill another's students.
+	 */
+	async findStudentProfileByUserId(schoolId: string, userId: string) {
+		return await prisma.studentProfile.findFirst({
+			where: { userId, user: { schoolId } },
+			select: { id: true },
+		});
+	}
+
+	/**
 	 * Finds all students in a class.
 	 */
 	async findStudentsInClass(schoolId: string, classId: string) {

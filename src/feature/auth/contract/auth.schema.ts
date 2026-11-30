@@ -22,7 +22,9 @@ export const UserSchema = z.object({
 	id: z.string(),
 	email: z.email(),
 	name: z.string(),
-	role: z.enum(["schoolAdmin", "teacher", "student"]),
+	// Must cover every role better-auth can store (see user.additionalFields.role);
+	// a freshly registered account is "user" until it links a school.
+	role: z.enum(["schoolAdmin", "user", "teacher", "student", "superAdmin"]),
 });
 
 export const AuthSessionSchema = z.object({

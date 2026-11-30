@@ -89,7 +89,8 @@ describe("BillingService", () => {
 			const input = {
 				dueDate: "2026-07-30",
 				academicYearId: "ay-1",
-				studentId: "student-1",
+				// The UI sends the student's user id
+				studentId: "user-1",
 				feeCategoryIds: ["cat-1"],
 			};
 
@@ -98,6 +99,11 @@ describe("BillingService", () => {
 				amount: 500,
 				schoolId,
 			} as any);
+
+			// ...which resolves to the StudentProfile id within the school
+			const mockFindProfile = vi
+				.spyOn(repo, "findStudentProfileByUserId")
+				.mockResolvedValue({ id: "student-1" });
 
 			vi.spyOn(repo, "findLastInvoiceBySchool").mockResolvedValue({
 				invoiceNumber: "INV-2026-0004",
@@ -136,9 +142,31 @@ describe("BillingService", () => {
 				items: [{ feeCategoryId: "cat-1", amount: 500 }],
 			});
 
+			expect(mockFindProfile).toHaveBeenCalledWith(schoolId, "user-1");
 			expect(result).toHaveLength(1);
 			expect(result[0].invoiceNumber).toBe("INV-2026-0005");
 			expect(result[0].amount).toBe(500);
+		});
+
+		it("should reject a student that is not in the caller's school", async () => {
+			const schoolId = "school-1";
+			vi.spyOn(repo, "findFeeCategoryById").mockResolvedValue({
+				id: "cat-1",
+				amount: 500,
+				schoolId,
+			} as any);
+			vi.spyOn(repo, "findStudentProfileByUserId").mockResolvedValue(null);
+			const mockCreate = vi.spyOn(repo, "createInvoice");
+
+			await expect(
+				service.createInvoice(schoolId, {
+					dueDate: "2026-07-30",
+					academicYearId: "ay-1",
+					studentId: "other-school-user",
+					feeCategoryIds: ["cat-1"],
+				}),
+			).rejects.toBeInstanceOf(NotFoundError);
+			expect(mockCreate).not.toHaveBeenCalled();
 		});
 	});
 

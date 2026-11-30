@@ -349,7 +349,7 @@ export class ExamService {
 	 */
 	async listSubjects(schoolId: string): Promise<SubjectResponse[]> {
 		logger.debug({ schoolId }, "Listing all subjects");
-		return await this.repo.findOrCreateDefaultSubjects();
+		return await this.repo.findOrCreateDefaultSubjects(schoolId);
 	}
 
 	private calculateLetterGrade(percentage: number): string {
