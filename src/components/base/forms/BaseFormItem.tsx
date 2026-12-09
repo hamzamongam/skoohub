@@ -11,7 +11,8 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 interface FormItemProps<TFieldValues extends FieldValues> {
-	control?: Control<TFieldValues>;
+	// Accept any context/transformed generics so TFieldValues infers from the form's control
+	control?: Control<TFieldValues, any, any>;
 	className?: string;
 	label?: string;
 	name: Path<TFieldValues>;

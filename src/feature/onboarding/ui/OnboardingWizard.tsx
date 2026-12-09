@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type FC, useState } from "react";
 import { type SubmitHandler, useFieldArray } from "react-hook-form";
 import { Check, Plus, Trash2, Mail } from "lucide-react";
@@ -26,11 +26,15 @@ const steps = [
 
 const OnboardingWizard: FC<{ onComplete?: () => void }> = ({ onComplete }) => {
 	const navigate = useNavigate();
+	const router = useRouter();
 	const [step, setStep] = useState(1);
 	const queryClient = useQueryClient();
 
 	const handleComplete = async () => {
-		await queryClient.invalidateQueries({ queryKey: ["auth-session"] });
+		// invalidateQueries alone doesn't refetch (nothing observes this query) and the
+		// root route reads it via ensureQueryData, so force a refetch and re-run loaders
+		await queryClient.refetchQueries({ queryKey: ["auth-session"] });
+		await router.invalidate();
 		if (onComplete) {
 			onComplete();
 		} else {
@@ -370,17 +374,19 @@ const StepClasses: FC<{
 				<div className="grid grid-cols-2 md:grid-cols-3 gap-3 bg-muted/10 border border-muted/50 p-4 rounded-xl">
 					{availableSubjects.map((subject) => {
 						const isChecked = selectedSubjects.includes(subject);
+						// HTML ids cannot contain whitespace; otherwise the label is not linked to the checkbox
+						const checkboxId = `subject-${subject.replace(/\s+/g, "-")}`;
 						return (
 							<div key={subject} className="flex items-center space-x-2">
 								<BaseCheckbox
-									id={`subject-${subject}`}
+									id={checkboxId}
 									checked={isChecked}
 									onCheckedChange={(checked) =>
 										handleCheckboxChange(subject, !!checked)
 									}
 								/>
 								<label
-									htmlFor={`subject-${subject}`}
+									htmlFor={checkboxId}
 									className="text-sm font-medium leading-none cursor-pointer select-none"
 								>
 									{subject}
@@ -427,7 +433,7 @@ const StepStaff: FC<{
 	onComplete: () => void;
 	onBack: () => void;
 	onSkip: () => void;
-}> = ({ onComplete, onBack, onSkip }) => {
+}> = ({ onComplete, onBack }) => {
 	const { mutate, isPending } = useOrpcMutation(
 		orpc.onboarding.inviteStaff.mutationOptions({
 			onSuccess: onComplete,

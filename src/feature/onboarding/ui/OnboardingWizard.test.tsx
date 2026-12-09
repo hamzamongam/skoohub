@@ -57,6 +57,7 @@ vi.mock("@/server/orpc/client", () => ({
 vi.mock("@tanstack/react-query", () => ({
 	useQueryClient: () => ({
 		invalidateQueries: vi.fn().mockResolvedValue(undefined),
+		refetchQueries: vi.fn().mockResolvedValue(undefined),
 	}),
 }));
 
@@ -64,6 +65,7 @@ vi.mock("@tanstack/react-router", () => ({
 	useNavigate: () => vi.fn(),
 	useRouter: () => ({
 		navigate: vi.fn(),
+		invalidate: vi.fn().mockResolvedValue(undefined),
 	}),
 }));
 
@@ -106,23 +108,18 @@ describe("OnboardingWizard Integration Flow", () => {
 		expect(await screen.findByText("Default School Subjects")).toBeInTheDocument();
 
 		// Verify default pre-selected subjects are present as checked
-		const mathCheckbox = (await screen.findByLabelText(
-			"Mathematics",
-		)) as HTMLInputElement;
-		const scienceCheckbox = (await screen.findByLabelText(
-			"Science",
-		)) as HTMLInputElement;
-		const physicalEdCheckbox = (await screen.findByLabelText(
-			"Physical Education",
-		)) as HTMLInputElement;
+		// (query by role: Base UI labels both the visible checkbox and its hidden input)
+		const mathCheckbox = await screen.findByRole("checkbox", { name: "Mathematics" });
+		const scienceCheckbox = await screen.findByRole("checkbox", { name: "Science" });
+		const physicalEdCheckbox = await screen.findByRole("checkbox", { name: "Physical Education" });
 
-		expect(mathCheckbox.checked).toBe(true);
-		expect(scienceCheckbox.checked).toBe(true);
-		expect(physicalEdCheckbox.checked).toBe(false);
+		expect(mathCheckbox).toBeChecked();
+		expect(scienceCheckbox).toBeChecked();
+		expect(physicalEdCheckbox).not.toBeChecked();
 
 		// Toggle a checkbox
 		await userEvent.click(physicalEdCheckbox);
-		expect(physicalEdCheckbox.checked).toBe(true);
+		expect(physicalEdCheckbox).toBeChecked();
 
 		// Submit Step 2
 		const saveStep2Btn = screen.getByRole("button", {

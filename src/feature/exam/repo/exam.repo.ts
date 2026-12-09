@@ -272,8 +272,12 @@ export class ExamRepository {
 	/**
 	 * Finds all subjects. Seeds defaults if none exist.
 	 */
-	async findOrCreateDefaultSubjects() {
-		const count = await prisma.subject.count();
+	/**
+	 * Returns the school's subjects, seeding a default set the first time.
+	 * All queries are scoped by schoolId so schools never see each other's subjects.
+	 */
+	async findOrCreateDefaultSubjects(schoolId: string) {
+		const count = await prisma.subject.count({ where: { schoolId } });
 		if (count === 0) {
 			const defaults = [
 				"Mathematics",
@@ -285,11 +289,12 @@ export class ExamRepository {
 				"Computer Science",
 			];
 			await prisma.subject.createMany({
-				data: defaults.map((name) => ({ name })),
-				skipDuplicates: true,
+				data: defaults.map((name) => ({ name, schoolId })),
+				skipDuplicates: true, // @@unique([schoolId, name]) guards against concurrent seeding
 			});
 		}
 		return await prisma.subject.findMany({
+			where: { schoolId },
 			orderBy: { name: "asc" },
 		});
 	}

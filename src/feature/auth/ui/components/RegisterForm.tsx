@@ -1,5 +1,5 @@
-import { useNavigate } from "@tanstack/react-router";
-import type { FC } from "react";
+import { MailCheck } from "lucide-react";
+import { type FC, useState } from "react";
 import type { SubmitHandler } from "react-hook-form";
 import { BaseButton } from "@/components/base/button";
 import BaseForm from "@/components/base/forms";
@@ -11,11 +11,13 @@ import { orpc } from "@/server/orpc/client";
 import { type SignUpInput, SignUpSchema } from "../../contract/auth.schema";
 
 const RegisterForm: FC = () => {
-	const navigate = useNavigate();
+	// Email the account was registered with; set once sign-up succeeds
+	const [sentTo, setSentTo] = useState<string | null>(null);
 	const { mutate: signUp, isPending } = useOrpcMutation(
 		orpc.auth.signUp.mutationOptions({
-			onSuccess: () => {
-				navigate({ to: "/link-school" });
+			onSuccess: (_data, variables) => {
+				// No session exists until the email is verified, so wait for the link
+				setSentTo(variables.email);
 			},
 		}),
 		{
@@ -35,6 +37,23 @@ const RegisterForm: FC = () => {
 	const handleSubmit: SubmitHandler<SignUpInput> = (v) => {
 		signUp(v);
 	};
+
+	if (sentTo) {
+		return (
+			<div className="flex flex-col items-center gap-4 text-center animate-in fade-in duration-500">
+				<MailCheck className="size-12 text-indigo-500" />
+				<h2 className="text-xl font-semibold">Check your inbox</h2>
+				<p className="text-sm text-muted-foreground">
+					We sent a verification link to{" "}
+					<span className="font-medium text-foreground">{sentTo}</span>. Open
+					it to verify your email and continue setting up your school.
+				</p>
+				<p className="text-xs text-muted-foreground">
+					Didn't get it? Try signing in and we'll send a new link.
+				</p>
+			</div>
+		);
+	}
 
 	return (
 		<div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">

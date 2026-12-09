@@ -224,7 +224,7 @@ export type ExamSubjectGroupByOutputType = {
   _max: ExamSubjectMaxAggregateOutputType | null
 }
 
-type GetExamSubjectGroupByPayload<T extends ExamSubjectGroupByArgs> = Prisma.PrismaPromise<
+export type GetExamSubjectGroupByPayload<T extends ExamSubjectGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<ExamSubjectGroupByOutputType, T['by']> &
       {
@@ -1752,6 +1752,11 @@ export type ExamSubjectFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Skip the first `n` ExamSubjects.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of ExamSubjects.
+   */
   distinct?: Prisma.ExamSubjectScalarFieldEnum | Prisma.ExamSubjectScalarFieldEnum[]
 }
 

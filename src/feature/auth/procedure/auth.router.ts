@@ -41,12 +41,17 @@ export const authRouter = os.router({
 	resetPassword: os.resetPassword.handler(async ({ input }) => {
 		return await authService.resetPassword(input.token, input.newPassword);
 	}),
+	verifyEmail: os.verifyEmail.handler(async ({ input }) => {
+		return await authService.verifyEmail(input.token);
+	}),
 	forgotPassword: os.forgotPassword.handler(async ({ input }) => {
 		return await authService.forgotPassword(input.email);
 	}),
-	changePassword: os.changePassword.handler(async ({ input }) => {
-		return await authService.changePassword(input);
-	}),
+	changePassword: os.changePassword
+		.use(requiredAuthMiddleware)
+		.handler(async ({ input, context }) => {
+			return await authService.changePassword(input, context.headers);
+		}),
 	logout: os.logout.handler(async ({ context }) => {
 		return await authService.logout(context.headers);
 	}),

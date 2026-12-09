@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import type { ColumnDef } from "@tanstack/react-table";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DataTable } from "./DataTable";
@@ -52,7 +52,7 @@ describe("DataTable", () => {
 	});
 
 	it("renders loading skeleton when isLoading is true", () => {
-		const { container } = render(
+		render(
 			<DataTable columns={columns} data={[]} isLoading />,
 		);
 		expect(screen.queryByText("No results found.")).not.toBeInTheDocument();

@@ -128,3 +128,26 @@ export const sendResetPasswordEmail = async (
 
 	return sendEmail({ to: email, subject, html, text });
 };
+
+/**
+ * Sends the "verify your email" message for a newly registered account.
+ */
+export const sendVerificationEmail = async (
+	email: string,
+	url: string,
+	name?: string,
+) => {
+	const subject = "Verify your email - SkooHub";
+	const html = `
+    <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+      <h2>Hello ${name || "User"},</h2>
+      <p>Thanks for signing up for SkooHub. Please confirm your email address to continue setting up your school.</p>
+      <a href="${url}" style="display: inline-block; padding: 12px 24px; background-color: #0070f3; color: white; text-decoration: none; border-radius: 5px;">Verify Email</a>
+      <p>Or copy this link: ${url}</p>
+      <p>If you did not create an account, you can safely ignore this email.</p>
+    </div>
+  `;
+	const text = `Hello ${name || "User"},\n\nThanks for signing up for SkooHub. Please confirm your email address by visiting:\n${url}\n\nIf you did not create an account, you can safely ignore this email.`;
+
+	return sendEmail({ to: email, subject, html, text });
+};

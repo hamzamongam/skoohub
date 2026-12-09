@@ -186,7 +186,7 @@ export type SchoolGroupByOutputType = {
   _max: SchoolMaxAggregateOutputType | null
 }
 
-type GetSchoolGroupByPayload<T extends SchoolGroupByArgs> = Prisma.PrismaPromise<
+export type GetSchoolGroupByPayload<T extends SchoolGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<SchoolGroupByOutputType, T['by']> &
       {
@@ -2149,6 +2149,11 @@ export type SchoolFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Skip the first `n` Schools.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Schools.
+   */
   distinct?: Prisma.SchoolScalarFieldEnum | Prisma.SchoolScalarFieldEnum[]
 }
 

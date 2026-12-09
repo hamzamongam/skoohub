@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
-import viteReact from '@vitejs/plugin-react'
+import viteReact, { reactCompilerPreset } from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
 import viteTsConfigPaths from 'vite-tsconfig-paths'
 import { nitro } from 'nitro/vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -13,11 +14,10 @@ const config = defineConfig({
     }),
     nitro(),
     tailwindcss(),
-    viteReact({
-      babel: {
-        plugins: ['babel-plugin-react-compiler'],
-      },
-    }),
+    viteReact(),
+    // @vitejs/plugin-react v6 dropped its `babel` option; the React Compiler
+    // now runs through @rolldown/plugin-babel with the official preset.
+    babel({ presets: [reactCompilerPreset()] }),
   ],
   optimizeDeps: {
     exclude: ['tanstack-start-injected-head-scripts'],

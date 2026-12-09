@@ -19,16 +19,24 @@ export const classRouter = os.router({
 			return toSuccessResponse(result, "Class created successfully");
 		}),
 
-	update: os.update.use(requiredAuthMiddleware).handler(async ({ input }) => {
-		const { id, ...data } = input;
-		const result = await service.update(id, data);
-		return toSuccessResponse(result);
-	}),
+	update: os.update
+		.use(requiredAuthMiddleware)
+		.handler(async ({ input, context }) => {
+			const schoolId = context.user.schoolId;
+			if (!schoolId) throw new Error("School not found");
+			const { id, ...data } = input;
+			const result = await service.update(id, data, schoolId);
+			return toSuccessResponse(result);
+		}),
 
-	delete: os.delete.use(requiredAuthMiddleware).handler(async ({ input }) => {
-		const result = await service.delete(input.id);
-		return toSuccessResponse(result);
-	}),
+	delete: os.delete
+		.use(requiredAuthMiddleware)
+		.handler(async ({ input, context }) => {
+			const schoolId = context.user.schoolId;
+			if (!schoolId) throw new Error("School not found");
+			const result = await service.delete(input.id, schoolId);
+			return toSuccessResponse(result);
+		}),
 
 	list: os.list.use(requiredAuthMiddleware).handler(async ({ context }) => {
 		const schoolId = context.user.schoolId;
@@ -37,8 +45,12 @@ export const classRouter = os.router({
 		return toSuccessResponse(result);
 	}),
 
-	get: os.get.use(requiredAuthMiddleware).handler(async ({ input }) => {
-		const result = await service.getById(input.id);
-		return toSuccessResponse(result);
-	}),
+	get: os.get
+		.use(requiredAuthMiddleware)
+		.handler(async ({ input, context }) => {
+			const schoolId = context.user.schoolId;
+			if (!schoolId) throw new Error("School not found");
+			const result = await service.getById(input.id, schoolId);
+			return toSuccessResponse(result);
+		}),
 });

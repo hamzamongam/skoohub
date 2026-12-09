@@ -2,7 +2,6 @@
 
 import { Loader2, UploadCloud, X } from "lucide-react";
 import { type ChangeEvent, type FC, useEffect, useRef, useState } from "react";
-import { uploadStudentImage } from "@/feature/upload/upload.server";
 import { cn } from "@/lib/utils";
 
 interface BaseImageUploadProps {
@@ -15,12 +14,11 @@ interface BaseImageUploadProps {
 
 export const BaseImageUpload: FC<BaseImageUploadProps> = ({
 	value,
-	manualUpload = false,
 	onChange,
 	className,
 	disabled,
 }) => {
-	const [isUploading, setIsUploading] = useState(false);
+	const [isUploading] = useState(false);
 	const [imageUrl, setImageUrl] = useState<string | null>(
 		typeof value === "string" ? value : null,
 	);

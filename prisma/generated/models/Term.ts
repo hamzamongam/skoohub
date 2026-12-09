@@ -158,7 +158,7 @@ export type TermGroupByOutputType = {
   _max: TermMaxAggregateOutputType | null
 }
 
-type GetTermGroupByPayload<T extends TermGroupByArgs> = Prisma.PrismaPromise<
+export type GetTermGroupByPayload<T extends TermGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TermGroupByOutputType, T['by']> &
       {
@@ -1237,6 +1237,11 @@ export type TermFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Skip the first `n` Terms.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Terms.
+   */
   distinct?: Prisma.TermScalarFieldEnum | Prisma.TermScalarFieldEnum[]
 }
 

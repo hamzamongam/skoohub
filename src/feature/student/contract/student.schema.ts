@@ -21,7 +21,11 @@ export const StudentSchema = z.object({
 	// Guardian
 	guardianName: z.string().optional().nullable(),
 	guardianPhone: z.string().optional().nullable(),
-	guardianEmail: z.string().email().optional().nullable(),
+	// An untouched form input submits "", which should mean "no email", not "invalid email"
+	guardianEmail: z
+		.union([z.literal("").transform(() => null), z.email()])
+		.optional()
+		.nullable(),
 	guardianRelation: z.string().optional().nullable(),
 
 	// Academic

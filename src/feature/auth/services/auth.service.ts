@@ -58,7 +58,7 @@ export class AuthService {
 				email: input.email,
 				name: input.name,
 				password: input.password,
-				role: "user",
+				// role is assigned server-side (defaultRole "user"); it cannot be set at sign-up
 			},
 		});
 
@@ -82,7 +82,7 @@ export class AuthService {
 			throw new BadRequestError("Token is required");
 		}
 
-		logger.info({ token, newPassword }, "Resetting password");
+		logger.info("Resetting password");
 
 		await auth.api.resetPassword({
 			body: {
@@ -94,6 +94,17 @@ export class AuthService {
 		logger.info("Password reset successfully");
 
 		return toSuccessResponse("", "Password reset successfully");
+	}
+
+	/**
+	 * Confirms the token from the verification email. better-auth marks the email
+	 * verified and, with autoSignInAfterVerification, sets the session cookie.
+	 */
+	async verifyEmail(token: string) {
+		logger.info("Verifying email address");
+		await auth.api.verifyEmail({ query: { token } });
+		logger.info("Email verified successfully");
+		return toSuccessResponse(null, "Email verified successfully");
 	}
 
 	async forgotPassword(email: string) {
@@ -113,9 +124,11 @@ export class AuthService {
 	 * Creates the school profile and links the verified user as Owner.
 	 */
 
-	async changePassword(input: ChangePasswordInput) {
+	async changePassword(input: ChangePasswordInput, headers: Headers) {
+		// better-auth resolves the user from the session cookie in the headers
 		await auth.api.changePassword({
 			body: input,
+			headers,
 		});
 
 		logger.info("Password changed successfully");

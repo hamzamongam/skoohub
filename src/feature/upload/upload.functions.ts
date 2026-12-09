@@ -8,7 +8,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 export const uploadStudentImage = createServerFn({ method: "POST" })
-	.inputValidator(zodValidator(z.instanceof(FormData)))
+	.validator(zodValidator(z.instanceof(FormData)))
 	.handler(async ({ data: formData }) => {
 		const file = formData.get("file") as File | null;
 

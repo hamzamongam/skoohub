@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, } from "@tanstack/react-router";
 import { LayoutDashboard, Rocket, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/coming-soon")({
