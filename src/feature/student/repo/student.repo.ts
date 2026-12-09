@@ -93,6 +93,11 @@ export class StudentRepository {
 		});
 	}
 
+	async classBelongsToSchool(classId: string, schoolId: string) {
+		const count = await prisma.class.count({ where: { id: classId, schoolId } });
+		return count > 0;
+	}
+
 	async deleteUser(id: string) {
 		return prisma.user.delete({
 			where: { id },

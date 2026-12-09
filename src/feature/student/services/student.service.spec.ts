@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { auth } from "@/server/auth";
-import { ConflictError } from "@/utils/errors";
+import { ConflictError, NotFoundError } from "@/utils/errors";
 import { StudentService } from "./student.service";
 
 vi.mock("@/server/auth", () => ({
@@ -23,6 +23,8 @@ describe("StudentService", () => {
 			deleteUser: vi.fn(),
 			update: vi.fn(),
 			findUserById: vi.fn(),
+			findStudentById: vi.fn(),
+			classBelongsToSchool: vi.fn().mockResolvedValue(true),
 		};
 		service = new StudentService(repo);
 		vi.clearAllMocks();
@@ -150,8 +152,11 @@ describe("StudentService", () => {
 			const id = "student-1";
 			const mockDeleted = { id };
 			repo.deleteUser.mockResolvedValue(mockDeleted);
+			repo.findStudentById.mockResolvedValue({
+				user: { id, schoolId: "school-1" },
+			});
 
-			const result = await service.delete(id);
+			const result = await service.delete(id, "school-1");
 
 			expect(repo.deleteUser).toHaveBeenCalledWith(id);
 			expect(result).toEqual({
@@ -159,6 +164,38 @@ describe("StudentService", () => {
 				message: "Student deleted successfully",
 				data: mockDeleted,
 			});
+		});
+
+		it("refuses to delete a student of another school", async () => {
+			repo.findStudentById.mockResolvedValue({
+				user: { id: "student-x", schoolId: "school-2" },
+			});
+
+			await expect(service.delete("student-x", "school-1")).rejects.toThrow(
+				NotFoundError,
+			);
+			expect(repo.deleteUser).not.toHaveBeenCalled();
+		});
+	});
+
+	describe("get / update", () => {
+		it("does not return a student of another school", async () => {
+			repo.findStudentById.mockResolvedValue({
+				user: { id: "student-x", schoolId: "school-2" },
+			});
+			await expect(service.get("student-x", "school-1")).rejects.toThrow(
+				NotFoundError,
+			);
+		});
+
+		it("does not update a student of another school", async () => {
+			repo.findStudentById.mockResolvedValue({
+				user: { id: "student-x", schoolId: "school-2" },
+			});
+			await expect(
+				service.update("student-x", { name: "X" } as any, "school-1"),
+			).rejects.toThrow(NotFoundError);
+			expect(repo.update).not.toHaveBeenCalled();
 		});
 	});
 });

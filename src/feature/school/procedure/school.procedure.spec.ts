@@ -58,7 +58,7 @@ describe("schoolRouter", () => {
 
 		const result = await schoolRouter.get["~orpc"].handler({
 			input: { id },
-			context: {},
+			context: { schoolId: id },
 		} as any);
 
 		expect(mockGetById).toHaveBeenCalledWith(id);
@@ -66,5 +66,24 @@ describe("schoolRouter", () => {
 			success: true,
 			data: mockSchool,
 		});
+	});
+
+	it("does not return a school other than the caller's own", async () => {
+		const mockGetById = vi.fn();
+		vi.doMock("../services/school.service", () => ({
+			SchoolService: vi.fn().mockImplementation(function () {
+				return { getById: mockGetById };
+			}),
+		}));
+
+		const { schoolRouter } = await import("./school.router");
+
+		await expect(
+			schoolRouter.get["~orpc"].handler({
+				input: { id: "other-school" },
+				context: { schoolId: "my-school" },
+			} as any),
+		).rejects.toThrow("not found");
+		expect(mockGetById).not.toHaveBeenCalled();
 	});
 });

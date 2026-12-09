@@ -1,5 +1,6 @@
 import type { AttendanceStatus } from "prisma/generated/client";
 import { logger } from "@/lib/logger";
+import { BadRequestError, NotFoundError } from "@/utils/errors";
 import { toSuccessResponse } from "@/server/orpc/utils";
 import type { AttendanceRepository } from "../repo/attendance.repo";
 import type {
@@ -14,11 +15,25 @@ export class AttendanceService {
 	/**
 	 * Marks attendance for a class on a specific date.
 	 */
-	async mark(classId: string, dateStr: string, records: AttendanceRecord[]) {
+	async mark(
+		schoolId: string,
+		classId: string,
+		dateStr: string,
+		records: AttendanceRecord[],
+	) {
 		logger.info(
 			{ classId, dateStr, count: records.length },
 			"Marking class attendance",
 		);
+		await this.assertClassInSchool(classId, schoolId);
+
+		// Every record must be for a student enrolled in this class
+		const enrolled = new Set(
+			(await this.repo.findStudentsByClass(classId)).map((s) => s.id),
+		);
+		if (records.some((r) => !enrolled.has(r.studentId))) {
+			throw new BadRequestError("Some students are not enrolled in this class");
+		}
 
 		// Parse date string as UTC midnight to avoid timezone shifting
 		const date = new Date(`${dateStr}T00:00:00.000Z`);
@@ -40,8 +55,13 @@ export class AttendanceService {
 	 * Retrieves the attendance roster for a class on a specific date.
 	 * Merges existing attendance records with the full student roster of the class.
 	 */
-	async get(classId: string, dateStr: string): Promise<AttendanceResponse[]> {
+	async get(
+		schoolId: string,
+		classId: string,
+		dateStr: string,
+	): Promise<AttendanceResponse[]> {
 		logger.debug({ classId, dateStr }, "Fetching class attendance roster");
+		await this.assertClassInSchool(classId, schoolId);
 
 		const date = new Date(`${dateStr}T00:00:00.000Z`);
 
@@ -78,8 +98,14 @@ export class AttendanceService {
 	/**
 	 * Generates an attendance summary report for a single student.
 	 */
-	async getReport(studentId: string): Promise<AttendanceReportResponse> {
+	async getReport(
+		schoolId: string,
+		studentId: string,
+	): Promise<AttendanceReportResponse> {
 		logger.debug({ studentId }, "Generating student attendance report");
+		if (!(await this.repo.studentBelongsToSchool(studentId, schoolId))) {
+			throw new NotFoundError("Student not found");
+		}
 
 		const records = await this.repo.findAttendanceByStudent(studentId);
 
@@ -109,5 +135,12 @@ export class AttendanceService {
 				remarks: r.remarks,
 			})),
 		};
+	}
+
+	/** Rejects a class that is missing or belongs to another school. */
+	private async assertClassInSchool(classId: string, schoolId: string) {
+		if (!(await this.repo.classBelongsToSchool(classId, schoolId))) {
+			throw new NotFoundError("Class not found");
+		}
 	}
 }

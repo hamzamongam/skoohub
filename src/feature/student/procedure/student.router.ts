@@ -10,6 +10,14 @@ const studentService = new StudentService(studentRepo);
 
 const os = implement(studentContract).$context<Context>();
 
+/** Every student procedure is tenant-scoped: the caller must belong to a school. */
+function requireSchoolId(schoolId: string | null | undefined): string {
+	if (!schoolId) {
+		throw new ORPCError("UNAUTHORIZED", { message: "School ID is required" });
+	}
+	return schoolId;
+}
+
 /**
  * Student Router implementation.
  * Exposes procedures for managing student records.
@@ -28,16 +36,29 @@ export const studentRouter = os.router({
 	list: os.list
 		.use(requiredAuthMiddleware)
 		.handler(async ({ input, context }) => {
-			return await studentService.list(context.schoolId!, input);
+			return await studentService.list(requireSchoolId(context.schoolId), input);
 		}),
-	delete: os.delete.use(requiredAuthMiddleware).handler(async ({ input }) => {
-		return await studentService.delete(input.id);
-	}),
-	get: os.get.use(requiredAuthMiddleware).handler(async ({ input }) => {
-		return await studentService.get(input.id);
-	}),
-	update: os.update.use(requiredAuthMiddleware).handler(async ({ input }) => {
-		const { id, ...data } = input;
-		return await studentService.update(id, data);
-	}),
+	delete: os.delete
+		.use(requiredAuthMiddleware)
+		.handler(async ({ input, context }) => {
+			return await studentService.delete(
+				input.id,
+				requireSchoolId(context.schoolId),
+			);
+		}),
+	get: os.get
+		.use(requiredAuthMiddleware)
+		.handler(async ({ input, context }) => {
+			return await studentService.get(input.id, requireSchoolId(context.schoolId));
+		}),
+	update: os.update
+		.use(requiredAuthMiddleware)
+		.handler(async ({ input, context }) => {
+			const { id, ...data } = input;
+			return await studentService.update(
+				id,
+				data,
+				requireSchoolId(context.schoolId),
+			);
+		}),
 });

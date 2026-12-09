@@ -35,6 +35,7 @@ export class StudentService {
 		if (!schoolId) {
 			throw new UnauthorizedError(`School ID is required`);
 		}
+		await this.assertClassInSchool(data.classId, schoolId);
 
 		const tempPassword = crypto.randomUUID();
 
@@ -119,28 +120,28 @@ export class StudentService {
 	/**
 	 * Deletes a student record.
 	 */
-	async delete(id: string) {
+	async delete(id: string, schoolId: string) {
 		logger.debug({ id }, "Deleting student");
+		// Only students of the caller's school may be deleted
+		await this.getOwnedOrThrow(id, schoolId);
 		const result = await this.repo.deleteUser(id);
 		return toSuccessResponse(result, "Student deleted successfully");
 	}
 
-	async get(id: string) {
+	async get(id: string, schoolId: string) {
 		logger.debug({ id }, "Getting student");
-		const student = await this.repo.findStudentById(id);
-		if (!student) {
-			throw new Error("Student not found");
-		}
+		const student = await this.getOwnedOrThrow(id, schoolId);
 		return toSuccessResponse(this.formatStudentOutput(student));
 	}
 
-	async update(userId: string, data: StudentSchemaInputType) {
+	async update(userId: string, data: StudentSchemaInputType, schoolId: string) {
 		logger.debug({ userId }, "Updating student");
 		// Separate User data from StudentProfile data
 		const { name, email, phone, image, ...profileData } = data;
 
-		// Fetch current student to get existing imageKey
-		const currentStudent = await this.repo.findStudentById(userId);
+		// Fetch current student (for its imageKey) and verify it is in the caller's school
+		const currentStudent = await this.getOwnedOrThrow(userId, schoolId);
+		await this.assertClassInSchool(profileData.classId, schoolId);
 
 		let imageUrl: string | null | undefined;
 		let imageKey: string | null | undefined;
@@ -187,6 +188,29 @@ export class StudentService {
 			this.formatStudentOutput(student),
 			"Student updated successfully",
 		);
+	}
+
+	/**
+	 * Loads a student by user id and verifies it belongs to the given school.
+	 * A student of another school is reported as "not found" so ids are not leaked.
+	 */
+	private async getOwnedOrThrow(userId: string, schoolId: string) {
+		const student = await this.repo.findStudentById(userId);
+		if (!student || student.user.schoolId !== schoolId) {
+			throw new NotFoundError("Student not found");
+		}
+		return student;
+	}
+
+	/** Rejects assigning a student to a class of another school. */
+	private async assertClassInSchool(
+		classId: string | null | undefined,
+		schoolId: string,
+	) {
+		if (!classId) return;
+		if (!(await this.repo.classBelongsToSchool(classId, schoolId))) {
+			throw new NotFoundError("Class not found");
+		}
 	}
 
 	private formatStudentOutput(student: StudentModel): StudentSchemaOutputType {

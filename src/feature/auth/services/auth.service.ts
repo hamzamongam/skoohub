@@ -124,9 +124,11 @@ export class AuthService {
 	 * Creates the school profile and links the verified user as Owner.
 	 */
 
-	async changePassword(input: ChangePasswordInput) {
+	async changePassword(input: ChangePasswordInput, headers: Headers) {
+		// better-auth resolves the user from the session cookie in the headers
 		await auth.api.changePassword({
 			body: input,
+			headers,
 		});
 
 		logger.info("Password changed successfully");

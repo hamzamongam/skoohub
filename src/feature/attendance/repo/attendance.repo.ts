@@ -83,6 +83,20 @@ export class AttendanceRepository {
 		});
 	}
 
+	/** True when the class exists and belongs to the given school. */
+	async classBelongsToSchool(classId: string, schoolId: string) {
+		const count = await prisma.class.count({ where: { id: classId, schoolId } });
+		return count > 0;
+	}
+
+	/** True when the student profile exists and its user belongs to the given school. */
+	async studentBelongsToSchool(studentId: string, schoolId: string) {
+		const count = await prisma.studentProfile.count({
+			where: { id: studentId, user: { schoolId } },
+		});
+		return count > 0;
+	}
+
 	/**
 	 * Executes operations inside a transaction.
 	 */

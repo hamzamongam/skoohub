@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AttendanceService } from "./attendance.service";
+import { NotFoundError, BadRequestError } from "@/utils/errors";
 import { AttendanceRepository } from "../repo/attendance.repo";
 
 describe("AttendanceService", () => {
@@ -10,6 +11,9 @@ describe("AttendanceService", () => {
 		repo = new AttendanceRepository();
 		service = new AttendanceService(repo);
 		vi.clearAllMocks();
+		// By default the class and student belong to the caller's school
+		vi.spyOn(repo, "classBelongsToSchool").mockResolvedValue(true);
+		vi.spyOn(repo, "studentBelongsToSchool").mockResolvedValue(true);
 	});
 
 	describe("mark", () => {
@@ -25,12 +29,20 @@ describe("AttendanceService", () => {
 				{ studentId: "student-2", status: "ABSENT" as const },
 			];
 
+			vi.spyOn(repo, "findStudentsByClass").mockResolvedValue([
+				{ id: "student-1" },
+				{ id: "student-2" },
+			] as any);
 			const mockMarkAttendance = vi
 				.spyOn(repo, "markAttendance")
 				.mockResolvedValue([] as any);
 
-			const result = await service.mark(classId, dateStr, records);
+			const result = await service.mark("school-1", classId, dateStr, records);
 
+			expect(repo.classBelongsToSchool).toHaveBeenCalledWith(
+				classId,
+				"school-1",
+			);
 			expect(mockMarkAttendance).toHaveBeenCalledWith(
 				classId,
 				new Date("2026-06-13T00:00:00.000Z"),
@@ -41,6 +53,32 @@ describe("AttendanceService", () => {
 				message: "Attendance marked successfully",
 				data: null,
 			});
+		});
+
+		it("rejects a class from another school", async () => {
+			vi.spyOn(repo, "classBelongsToSchool").mockResolvedValue(false);
+			const mockMarkAttendance = vi.spyOn(repo, "markAttendance");
+
+			await expect(
+				service.mark("school-1", "class-x", "2026-06-13", [
+					{ studentId: "student-1", status: "PRESENT" },
+				]),
+			).rejects.toThrow(NotFoundError);
+			expect(mockMarkAttendance).not.toHaveBeenCalled();
+		});
+
+		it("rejects students not enrolled in the class", async () => {
+			vi.spyOn(repo, "findStudentsByClass").mockResolvedValue([
+				{ id: "student-1" },
+			] as any);
+			const mockMarkAttendance = vi.spyOn(repo, "markAttendance");
+
+			await expect(
+				service.mark("school-1", "class-1", "2026-06-13", [
+					{ studentId: "other-school-student", status: "ABSENT" },
+				]),
+			).rejects.toThrow(BadRequestError);
+			expect(mockMarkAttendance).not.toHaveBeenCalled();
 		});
 	});
 
@@ -73,7 +111,7 @@ describe("AttendanceService", () => {
 				mockMarked as any,
 			);
 
-			const result = await service.get(classId, dateStr);
+			const result = await service.get("school-1", classId, dateStr);
 
 			expect(repo.findStudentsByClass).toHaveBeenCalledWith(classId);
 			expect(repo.findAttendanceByClassAndDate).toHaveBeenCalledWith(
@@ -121,7 +159,7 @@ describe("AttendanceService", () => {
 				mockRecords as any,
 			);
 
-			const result = await service.getReport(studentId);
+			const result = await service.getReport("school-1", studentId);
 
 			expect(repo.findAttendanceByStudent).toHaveBeenCalledWith(studentId);
 			expect(result.totalDays).toBe(4);
@@ -133,6 +171,16 @@ describe("AttendanceService", () => {
 			// ((2 + 1) / 4) * 100 = 75%
 			expect(result.percentage).toBe(75);
 			expect(result.records).toHaveLength(4);
+		});
+
+		it("rejects a student from another school", async () => {
+			vi.spyOn(repo, "studentBelongsToSchool").mockResolvedValue(false);
+			const mockFind = vi.spyOn(repo, "findAttendanceByStudent");
+
+			await expect(service.getReport("school-1", "student-x")).rejects.toThrow(
+				NotFoundError,
+			);
+			expect(mockFind).not.toHaveBeenCalled();
 		});
 	});
 });
