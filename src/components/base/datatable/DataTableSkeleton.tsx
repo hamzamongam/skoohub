@@ -44,11 +44,13 @@ export function DataTableSkeleton({
 					<TableBody>
 						{Array.from({ length: rowCount }).map((_, i) => (
 							<TableRow
+								// biome-ignore lint/suspicious/noArrayIndexKey: fixed-size placeholder rows never reorder
 								key={`row-${i}-${rowCount}`}
 								className="border-border/30"
 							>
 								{Array.from({ length: columnCount }).map((_, j) => (
 									<TableCell
+										// biome-ignore lint/suspicious/noArrayIndexKey: fixed-size placeholder rows never reorder
 										key={`cell-${i}-${j}-${columnCount}`}
 										className="py-4"
 									>

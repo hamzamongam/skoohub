@@ -2,7 +2,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { BaseRadio } from "./BaseRadio";
+import { BaseRadio } from "@/components/base/radio/BaseRadio";
 
 describe("BaseRadio", () => {
 	it("renders correctly", () => {

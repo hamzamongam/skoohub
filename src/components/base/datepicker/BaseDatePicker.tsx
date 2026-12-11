@@ -54,7 +54,7 @@ export function BaseDatePicker({
 					mode="single"
 					selected={value}
 					onSelect={onChange}
-					initialFocus
+					autoFocus
 				/>
 			</PopoverContent>
 		</Popover>

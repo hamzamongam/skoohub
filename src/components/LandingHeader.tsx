@@ -1,5 +1,7 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
 import { LayoutDashboard, Menu, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function LandingHeader() {
@@ -24,7 +26,7 @@ export default function LandingHeader() {
 		>
 			<div className="max-w-7xl mx-auto flex items-center justify-between">
 				<Link
-					to="/"
+					href="/"
 					className="flex items-center gap-2 font-black text-2xl text-white"
 				>
 					<div className="w-8 h-8 bg-cyan-500 rounded flex items-center justify-center">
@@ -59,13 +61,13 @@ export default function LandingHeader() {
 
 				<div className="hidden md:flex items-center gap-4">
 					<Link
-						to="/login"
+						href="/login"
 						className="text-sm font-bold text-white hover:text-cyan-400 transition-colors px-4 py-2"
 					>
 						Login
 					</Link>
 					<Link
-						to="/register"
+						href="/register"
 						className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-bold rounded-lg transition-all text-sm"
 					>
 						Join Now
@@ -107,11 +109,11 @@ export default function LandingHeader() {
 						About
 					</button>
 					<hr className="border-slate-800" />
-					<Link to="/login" className="text-lg font-bold text-white">
+					<Link href="/login" className="text-lg font-bold text-white">
 						Login
 					</Link>
 					<Link
-						to="/register"
+						href="/register"
 						className="w-full py-4 bg-cyan-500 text-slate-900 font-bold rounded-xl text-center"
 					>
 						Get Started

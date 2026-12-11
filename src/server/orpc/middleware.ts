@@ -1,73 +1,54 @@
+import "server-only";
 import { ORPCError, os } from "@orpc/server";
-import { logger } from "@/lib/logger";
-import { AppError } from "@/utils/errors";
-import { auth } from "../auth";
+import { hasRole, type TUserRole, toRole } from "@/config/roles";
+import { auth } from "@/server/auth";
+import type { Context } from "@/server/orpc/context";
 
 /**
- * baseContext defines the basic structure for all ORPC procedure contexts,
- * requiring at minimum the request headers.
+ * Requires a valid Better Auth session and adds `user` (with a normalized
+ * `role`) and the user's `schoolId` (null when not linked yet) to the context.
+ *   implement(FeatureContract).$context<Context>().use(requiredAuthMiddleware)
  */
-export const baseContext = os.$context<{
-	headers: Headers;
-}>();
-
-/**
- * appErrorInterceptor is a global interceptor for ORPC handlers (OpenAPI/RPC).
- * It catches domain-specific AppErrors and maps them to transport-specific ORPCErrors.
- * This is the 'best practice' for global error mapping in ORPC.
- */
-export const appErrorInterceptor = async ({
-	next,
-}: {
-	next: () => Promise<any>;
-}) => {
-	try {
-		return await next();
-	} catch (error) {
-		if (error instanceof AppError) {
-			throw new ORPCError(error.code as any, {
-				message: error.message,
-				data: error.details,
-			});
-		}
-		throw error;
-	}
-};
-
-/**
- * requiredAuthMiddleware ensures that a request is authenticated via Better-Auth.
- * It validates the session and injects the user and schoolId into the context
- * for downstream procedures.
- *
- * @throws {ORPCError} UNAUTHORIZED if the session is missing or invalid.
- */
-export const requiredAuthMiddleware = baseContext.middleware(
-	async ({ next, context }) => {
-		// 1. Validate Better-Auth session
-		const session = await auth.api.getSession({
-			headers: context.headers,
-		});
-
-		if (!session) {
-			logger.warn("Authentication attempt failed: no valid session");
+export const requiredAuthMiddleware = os
+	.$context<Context>()
+	.middleware(async ({ context, next }) => {
+		const session = await auth.api.getSession({ headers: context.headers });
+		if (!session)
 			throw new ORPCError("UNAUTHORIZED", { message: "Login required" });
-		}
-
-		logger.debug(
-			{
-				userId: session.user.id,
-				schoolId: session.user.schoolId,
-			},
-			"Authenticated request",
-		);
-
-		// 2. Make session information available to all services
 		return next({
 			context: {
-				...context,
-				user: session.user,
-				schoolId: session.user.schoolId,
+				user: { ...session.user, role: toRole(session.user.role) },
+				schoolId: session.user.schoolId ?? null,
 			},
 		});
-	},
-);
+	});
+
+/**
+ * Allows only the given roles. Use after requiredAuthMiddleware:
+ *   .use(requiredAuthMiddleware).use(requireRole(...SCHOOL_ADMIN_ROLES))
+ */
+export const requireRole = (...allowed: TUserRole[]) =>
+	os
+		.$context<{ user: { role: TUserRole } }>()
+		.middleware(async ({ context, next }) => {
+			if (!hasRole(context.user.role, allowed))
+				throw new ORPCError("FORBIDDEN", {
+					message: "You don't have permission to do this",
+				});
+			return next();
+		});
+
+/**
+ * Tenant scope: the caller must belong to a school. Narrows `schoolId` to a
+ * string, so every school-scoped service receives it. Use after
+ * requiredAuthMiddleware.
+ */
+export const requireSchool = os
+	.$context<{ schoolId: string | null }>()
+	.middleware(async ({ context, next }) => {
+		if (!context.schoolId)
+			throw new ORPCError("BAD_REQUEST", {
+				message: "User not linked to a school",
+			});
+		return next({ context: { schoolId: context.schoolId } });
+	});

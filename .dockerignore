@@ -1,0 +1,15 @@
+# Keep the build context small and secrets out of the image.
+node_modules
+.next
+.git
+.github
+src/generated
+coverage
+*.log
+.env
+.env.*
+!.env.example
+public/uploads
+Dockerfile
+docker-compose.yml
+.dockerignore

@@ -1,19 +1,17 @@
 "use client";
 
 import {
-	type ColumnDef,
 	type ColumnFiltersState,
-	flexRender,
-	getCoreRowModel,
-	getFilteredRowModel,
-	getPaginationRowModel,
-	getSortedRowModel,
+	type ColumnVisibilityState,
+	type RowData,
+	type RowSelectionState,
 	type SortingState,
-	useReactTable,
-	type VisibilityState,
+	useTable,
 } from "@tanstack/react-table";
 import { Search, Trash2, X } from "lucide-react";
 import * as React from "react";
+import { DataTablePagination } from "@/components/base/datatable/DataTablePagination";
+import { DataTableSkeleton } from "@/components/base/datatable/DataTableSkeleton";
 import {
 	Table,
 	TableBody,
@@ -23,11 +21,10 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { DataTablePagination } from "./DataTablePagination";
-import { DataTableSkeleton } from "./DataTableSkeleton";
+import { type ClientColumnDef, clientTableFeatures } from "./features";
 
-interface DataTableProps<TData, TValue> {
-	columns: ColumnDef<TData, TValue>[];
+interface DataTableProps<TData extends RowData> {
+	columns: ClientColumnDef<TData>[];
 	data: TData[];
 	searchKey?: string;
 	searchPlaceholder?: string;
@@ -36,7 +33,8 @@ interface DataTableProps<TData, TValue> {
 	onBulkDelete?: (ids: string[]) => void;
 }
 
-export function DataTable<TData, TValue>({
+/** Client-side table: filters, sorts and pages the given rows in the browser. */
+export function DataTable<TData extends RowData>({
 	columns,
 	data,
 	searchKey,
@@ -44,24 +42,21 @@ export function DataTable<TData, TValue>({
 	className,
 	isLoading,
 	onBulkDelete,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
 	const [sorting, setSorting] = React.useState<SortingState>([]);
 	const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
 		[],
 	);
 	const [columnVisibility, setColumnVisibility] =
-		React.useState<VisibilityState>({});
-	const [rowSelection, setRowSelection] = React.useState({});
+		React.useState<ColumnVisibilityState>({});
+	const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
 
-	const table = useReactTable({
+	const table = useTable({
+		features: clientTableFeatures,
 		data,
 		columns,
-		getCoreRowModel: getCoreRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
 		onSortingChange: setSorting,
-		getSortedRowModel: getSortedRowModel(),
 		onColumnFiltersChange: setColumnFilters,
-		getFilteredRowModel: getFilteredRowModel(),
 		onColumnVisibilityChange: setColumnVisibility,
 		onRowSelectionChange: setRowSelection,
 		state: {
@@ -148,12 +143,9 @@ export function DataTable<TData, TValue>({
 											key={header.id}
 											className="h-14 text-xs font-black uppercase tracking-widest text-muted-foreground/40"
 										>
-											{header.isPlaceholder
-												? null
-												: flexRender(
-														header.column.columnDef.header,
-														header.getContext(),
-													)}
+											{header.isPlaceholder ? null : (
+												<table.FlexRender header={header} />
+											)}
 										</TableHead>
 									);
 								})}
@@ -170,10 +162,7 @@ export function DataTable<TData, TValue>({
 								>
 									{row.getVisibleCells().map((cell) => (
 										<TableCell key={cell.id} className="py-4">
-											{flexRender(
-												cell.column.columnDef.cell,
-												cell.getContext(),
-											)}
+											<table.FlexRender cell={cell} />
 										</TableCell>
 									))}
 								</TableRow>

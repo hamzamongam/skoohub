@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BaseDatePicker } from "./BaseDatePicker";
+import { BaseDatePicker } from "@/components/base/datepicker/BaseDatePicker";
 
 describe("BaseDatePicker", () => {
 	it("renders with placeholder correctly", () => {

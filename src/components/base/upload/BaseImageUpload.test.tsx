@@ -2,13 +2,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { uploadStudentImage } from "@/feature/upload/upload.functions";
-import { BaseImageUpload } from "./BaseImageUpload";
-
-// Mock the server action
-vi.mock("@/feature/upload/upload.functions", () => ({
-	uploadStudentImage: vi.fn(),
-}));
+import { BaseImageUpload } from "@/components/base/upload/BaseImageUpload";
 
 // Mock URL.createObjectURL and revokeObjectURL
 global.URL.createObjectURL = vi.fn(() => "blob:http://localhost/mock-url");
@@ -71,7 +65,6 @@ describe("BaseImageUpload", () => {
 				screen.getByText("Only image files are allowed."),
 			).toBeInTheDocument();
 		});
-		expect(uploadStudentImage).not.toHaveBeenCalled();
 	});
 
 	it("removes image", async () => {

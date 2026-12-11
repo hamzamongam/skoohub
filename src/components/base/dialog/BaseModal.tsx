@@ -1,4 +1,6 @@
-import { type FC, type ReactNode } from "react";
+"use client";
+
+import type { FC, ReactNode } from "react";
 import {
 	Dialog,
 	DialogContent,

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ConfirmDialog } from "@/components/base/dialog/ConfirmDialog";
@@ -21,6 +23,7 @@ export const confirm = (options: ConfirmOptions = {}): void => {
 		container.remove();
 	};
 
+	// biome-ignore lint/correctness/noComponentHookFactories: mounted once in its own root and unmounted on close; it closes over this call's options
 	const Component = () => {
 		const [isLoading, setIsLoading] = useState(false);
 

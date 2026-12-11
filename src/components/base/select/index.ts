@@ -1,1 +1,1 @@
-export * from "./BaseSelect";
+export * from "@/components/base/select/BaseSelect";

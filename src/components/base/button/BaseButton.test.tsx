@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BaseButton } from "./BaseButton";
+import { BaseButton } from "@/components/base/button/BaseButton";
 
 describe("BaseButton", () => {
 	it("renders children correctly", () => {

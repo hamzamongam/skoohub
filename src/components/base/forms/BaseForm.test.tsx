@@ -3,11 +3,11 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { BaseInput } from "../input/BaseInput";
-import { BaseFormCard } from "./BaseFormCard";
-import FormItem from "./BaseFormItem";
-import InternalForm from "./InternalForm";
-import useBaseForm from "./useBaseForm";
+import { BaseFormCard } from "@/components/base/forms/BaseFormCard";
+import FormItem from "@/components/base/forms/BaseFormItem";
+import InternalForm from "@/components/base/forms/InternalForm";
+import useBaseForm from "@/components/base/forms/useBaseForm";
+import { BaseInput } from "@/components/base/input/BaseInput";
 
 // Logic-less wrapper to use the hook
 const TestForm = ({ onSubmit }: { onSubmit: (data: any) => void }) => {

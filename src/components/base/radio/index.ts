@@ -1,1 +1,1 @@
-export * from "./BaseRadio";
+export * from "@/components/base/radio/BaseRadio";

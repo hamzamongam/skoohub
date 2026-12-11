@@ -2,8 +2,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import InputPassword from "../InputPassword";
-import { BaseInput } from "./BaseInput";
+import InputPassword from "@/components/base/InputPassword";
+import { BaseInput } from "@/components/base/input/BaseInput";
 
 describe("BaseInput", () => {
 	it("renders correctly", () => {

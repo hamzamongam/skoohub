@@ -1,0 +1,60 @@
+# Local development:
+#   docker compose up -d db          Postgres on localhost:5437 (matches .env.example)
+#
+# Run the production image locally (builds the Dockerfile):
+#   docker compose --profile app up --build
+#   It applies migrations first (migrate service), then starts the app on :3000.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: skoohub
+    ports:
+      - "5437:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d skoohub"]
+      interval: 2s
+      retries: 15
+
+  # One-off: applies prisma/migrations, then exits.
+  migrate:
+    profiles: [app]
+    build:
+      context: .
+      target: migrate
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/skoohub
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    profiles: [app]
+    build:
+      context: .
+      target: runner
+    ports:
+      - "3000:3000"
+    # Real secrets go in .env.local (not committed); these are local defaults.
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/skoohub
+      BETTER_AUTH_URL: http://localhost:3000
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-docker-secret-change-me-0123456789}
+      # Local only: no proxy in front, so trust the direct client address.
+      RATE_LIMIT: "off"
+      # Local only: without RESEND_API_KEY, print emails (and their links) to
+      # the container log. Never set this in a real deployment.
+      EMAIL_LOG_ONLY: "true"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:

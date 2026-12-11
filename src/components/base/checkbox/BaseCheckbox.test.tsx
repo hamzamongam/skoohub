@@ -2,7 +2,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { BaseCheckbox } from "./BaseCheckbox";
+import { BaseCheckbox } from "@/components/base/checkbox/BaseCheckbox";
 
 describe("BaseCheckbox", () => {
 	it("renders correctly", () => {

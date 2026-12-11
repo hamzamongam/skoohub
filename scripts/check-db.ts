@@ -1,4 +1,4 @@
-import { prisma } from "../src/db/prisma";
+import { prisma } from "./prisma";
 
 async function main() {
   const users = await prisma.user.findMany({
@@ -9,8 +9,8 @@ async function main() {
     orderBy: { createdAt: 'desc' },
     take: 5
   });
-  console.log("Users:", users.map(u => ({ id: u.id, name: u.name, email: u.email, role: u.role, schoolId: u.schoolId })));
-  console.log("Schools:", schools.map(s => ({ id: s.id, name: s.name, slug: s.slug, onboardingStatus: s.onboardingStatus })));
+  console.log("Users:", users.map((u) => ({ id: u.id, name: u.name, email: u.email, role: u.role, schoolId: u.schoolId })));
+  console.log("Schools:", schools.map((s) => ({ id: s.id, name: s.name, slug: s.slug, onboardingStatus: s.onboardingStatus })));
 }
 
 main()
