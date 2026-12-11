@@ -1,5 +1,5 @@
 
-import { prisma } from "../src/db/prisma";
+import { prisma } from "./prisma";
 
 async function main() {
   const verifications = await prisma.verification.findMany({

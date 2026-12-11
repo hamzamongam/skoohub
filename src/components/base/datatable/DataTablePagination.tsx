@@ -1,16 +1,19 @@
-import type { Table } from "@tanstack/react-table";
+"use client";
+
+import type { ReactTable, RowData } from "@tanstack/react-table";
 import {
 	ChevronLeft,
 	ChevronRight,
 	ChevronsLeft,
 	ChevronsRight,
 } from "lucide-react";
+import type { ClientTableFeatures } from "./features";
 
-interface DataTablePaginationProps<TData> {
-	table: Table<TData>;
+interface DataTablePaginationProps<TData extends RowData> {
+	table: ReactTable<ClientTableFeatures, TData>;
 }
 
-export function DataTablePagination<TData>({
+export function DataTablePagination<TData extends RowData>({
 	table,
 }: DataTablePaginationProps<TData>) {
 	return (
@@ -26,7 +29,7 @@ export function DataTablePagination<TData>({
 					</p>
 					<select
 						className="flex h-8 w-[70px] bg-muted/20 hover:bg-muted/40 transition-colors rounded-lg border border-border/50 text-xs font-bold focus:ring-1 focus:ring-primary outline-none cursor-pointer"
-						value={`${table.getState().pagination.pageSize}`}
+						value={`${table.state.pagination.pageSize}`}
 						onChange={(e) => {
 							table.setPageSize(Number(e.target.value));
 						}}
@@ -39,8 +42,7 @@ export function DataTablePagination<TData>({
 					</select>
 				</div>
 				<div className="flex w-[100px] items-center justify-center text-xs font-black uppercase tracking-widest text-muted-foreground/60">
-					Page {table.getState().pagination.pageIndex + 1} of{" "}
-					{table.getPageCount()}
+					Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
 				</div>
 				<div className="flex items-center space-x-2">
 					<button

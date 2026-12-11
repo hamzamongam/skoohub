@@ -2,8 +2,8 @@ import React from "react";
 import { vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 
-// Mock Logger
-vi.mock("@/lib/logger", () => ({
+// Quiet logger in tests
+vi.mock("@/server/logger", () => ({
 	logger: {
 		info: vi.fn(),
 		warn: vi.fn(),
@@ -12,24 +12,11 @@ vi.mock("@/lib/logger", () => ({
 	},
 }));
 
-// Mock Prisma
-vi.mock("@/db/prisma", () => ({
-	prisma: {
-		school: {
-			create: vi.fn(),
-			findUnique: vi.fn(),
-			findFirst: vi.fn(),
-			update: vi.fn(),
-		},
-		user: {
-			update: vi.fn(),
-			findUnique: vi.fn(),
-			findFirst: vi.fn(),
-		},
-	},
-}));
+// Services receive repositories through their constructors (fakes in tests),
+// so the real database client is never needed.
+vi.mock("@/db", () => ({ prisma: {} }));
 
-// Mock Better-Auth
+// Better Auth: tests stub the calls they make.
 vi.mock("@/server/auth", () => ({
 	auth: {
 		api: {
@@ -38,17 +25,33 @@ vi.mock("@/server/auth", () => ({
 			getSession: vi.fn(),
 			requestPasswordReset: vi.fn(),
 			verifyEmail: vi.fn(),
+			changePassword: vi.fn(),
+			signOut: vi.fn(),
+			createUser: vi.fn(),
 		},
 	},
 }));
 
-// Mock TanStack Router
-vi.mock("@tanstack/react-router", () => ({
-	Link: ({ children, to, ...props }: any) =>
-		React.createElement("a", { href: to, ...props }, children),
+// Next.js navigation for UI tests
+vi.mock("next/navigation", () => ({
 	useRouter: () => ({
-		navigate: vi.fn(),
+		push: vi.fn(),
+		replace: vi.fn(),
+		refresh: vi.fn(),
+		back: vi.fn(),
 	}),
-	createFileRoute: () => () => ({}),
+	usePathname: () => "/",
+	useSearchParams: () => new URLSearchParams(),
+	redirect: vi.fn(),
 }));
 
+vi.mock("next/link", () => ({
+	default: ({
+		children,
+		href,
+		...props
+	}: {
+		children: React.ReactNode;
+		href: string;
+	}) => React.createElement("a", { href, ...props }, children),
+}));

@@ -1,44 +1,12 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+"use client";
 
-function makeQueryClient() {
-	return new QueryClient({
-		defaultOptions: {
-			queries: {
-				staleTime: 60 * 1000,
-			},
-		},
-	});
-}
+import { QueryClientProvider } from "@tanstack/react-query";
+import { type ReactNode, useState } from "react";
+import { makeQueryClient } from "./query-client";
 
-let browserQueryClient: QueryClient | undefined;
-
-export function getQueryClient() {
-	if (typeof window === "undefined") {
-		// Server: always make a new query client
-		return makeQueryClient();
-	} else {
-		// Browser: make a new query client if we don't already have one
-		// This is very important, so we don't re-make a new client if React
-		// suspends during the initial render. This may not be needed if we
-		// have a suspense boundary BELOW the creation of the query client
-		if (!browserQueryClient) browserQueryClient = makeQueryClient();
-		return browserQueryClient;
-	}
-}
-
-export function getContext() {
-	return {
-		queryClient: getQueryClient(),
-	};
-}
-
-export function Provider({
-	children,
-	queryClient,
-}: {
-	children: React.ReactNode;
-	queryClient: QueryClient;
-}) {
+/** One QueryClient per browser session (and per request on the server). */
+export function TanStackQueryProvider({ children }: { children: ReactNode }) {
+	const [queryClient] = useState(makeQueryClient);
 	return (
 		<QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
 	);

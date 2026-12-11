@@ -1,1 +1,1 @@
-export * from "./BaseInput";
+export * from "@/components/base/input/BaseInput";

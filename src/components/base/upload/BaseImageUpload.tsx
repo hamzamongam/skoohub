@@ -73,6 +73,7 @@ export const BaseImageUpload: FC<BaseImageUploadProps> = ({
 			{imageUrl ? (
 				<div className="relative inline-block">
 					<div className="relative size-52 overflow-hidden rounded-xl border border-border shadow-sm">
+						{/* biome-ignore lint/performance/noImgElement: previews are local blob: URLs, which next/image cannot optimise */}
 						<img
 							src={imageUrl}
 							alt="Profile preview"

@@ -1,5 +1,7 @@
+"use client";
+
 import * as React from "react";
-import { BaseInput } from "./BaseInput";
+import { BaseInput } from "@/components/base/input/BaseInput";
 
 interface BaseInputNumberProps
 	extends Omit<React.ComponentProps<typeof BaseInput>, "onChange" | "type"> {

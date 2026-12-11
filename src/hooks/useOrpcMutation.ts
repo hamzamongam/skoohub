@@ -1,3 +1,5 @@
+"use client";
+
 import { isDefinedError } from "@orpc/client";
 import { type UseMutationOptions, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";

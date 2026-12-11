@@ -11,3 +11,12 @@ count.txt
 .output
 .vinxi
 todos.json
+
+# Next.js
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Generated Prisma client (prisma generate)
+src/generated
+prisma/generated

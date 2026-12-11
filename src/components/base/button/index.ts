@@ -1,1 +1,1 @@
-export * from "./BaseButton";
+export * from "@/components/base/button/BaseButton";

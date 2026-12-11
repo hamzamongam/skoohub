@@ -1,1 +1,1 @@
-export * from "./BaseCheckbox";
+export * from "@/components/base/checkbox/BaseCheckbox";

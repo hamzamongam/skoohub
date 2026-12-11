@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
-import type { ColumnDef } from "@tanstack/react-table";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DataTable } from "./DataTable";
+import type { ClientColumnDef } from "@/components/base/datatable";
+import { DataTable } from "@/components/base/datatable/DataTable";
 
 interface TestData {
 	id: string;
@@ -12,7 +12,7 @@ interface TestData {
 	role: string;
 }
 
-const columns: ColumnDef<TestData>[] = [
+const columns: ClientColumnDef<TestData>[] = [
 	{
 		accessorKey: "name",
 		header: "Name",
@@ -52,9 +52,7 @@ describe("DataTable", () => {
 	});
 
 	it("renders loading skeleton when isLoading is true", () => {
-		render(
-			<DataTable columns={columns} data={[]} isLoading />,
-		);
+		render(<DataTable columns={columns} data={[]} isLoading />);
 		expect(screen.queryByText("No results found.")).not.toBeInTheDocument();
 	});
 
@@ -85,7 +83,7 @@ describe("DataTable", () => {
 
 	it("handles bulk delete", async () => {
 		const onBulkDelete = vi.fn();
-		const selectionColumns: ColumnDef<TestData>[] = [
+		const selectionColumns: ClientColumnDef<TestData>[] = [
 			{
 				id: "select",
 				header: ({ table }) => (

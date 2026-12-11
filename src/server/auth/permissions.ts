@@ -1,6 +1,14 @@
 import { createAccessControl } from "better-auth/plugins/access";
 import { adminAc, defaultStatements } from "better-auth/plugins/admin/access";
 
+/**
+ * Permission table for the Better Auth admin plugin. Add app resources here
+ * and grant them per role below. Check a permission on the server with:
+ *   auth.api.userHasPermission({ body: { userId, permissions: { student: ["create"] } } })
+ *
+ * The API's own role checks live on each router (requireRole, see
+ * src/config/roles.ts); these entries describe the same rules for Better Auth.
+ */
 const statement = {
 	...defaultStatements,
 	school: ["create", "list", "update", "delete"],
@@ -9,33 +17,18 @@ const statement = {
 
 export const ac = createAccessControl(statement);
 
-// const superAdmin = ac.newRole({
-//     school: ["create", "update"],
-//     ...adminAc.statements,
-// });
-
 export const roles = {
-	user: ac.newRole({
-		school: ["list"],
-		student: ["list"],
-	}),
+	/** Signed up, no school yet: may only create one. */
+	user: ac.newRole({ school: ["create"], user: [], session: [] }),
+	student: ac.newRole({ user: [], session: [] }),
+	teacher: ac.newRole({ student: ["list"], user: [], session: [] }),
 	schoolAdmin: ac.newRole({
-		school: ["list"],
-		student: ["list"],
+		school: ["list", "update"],
+		student: ["create", "list", "update", "delete"],
+		user: [],
+		session: [],
 	}),
-	teacher: ac.newRole({
-		school: ["list"],
-		student: ["list"],
-	}),
-
-	employee: ac.newRole({
-		school: ["list"],
-		student: ["list"],
-	}),
-	student: ac.newRole({
-		school: ["list"],
-		student: ["list"],
-	}),
+	/** Platform operator: every school and user. */
 	superAdmin: ac.newRole({
 		school: ["create", "update", "delete", "list"],
 		student: ["create", "update", "delete", "list"],

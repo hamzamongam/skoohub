@@ -1,3 +1,5 @@
+"use client";
+
 import React, { cloneElement, type ReactElement } from "react";
 import {
 	type Control,
