@@ -37,6 +37,18 @@ export function banDenialReason(target: Target): string | null {
 	return null;
 }
 
+/** Ban reason this app sets when a school deactivates a teacher. */
+export const SCHOOL_DEACTIVATION_REASON = "Deactivated by school";
+
+/** Why `target`'s ban can't be lifted here (on top of manageDenialReason), or null. */
+export function unbanDenialReason(target: { banReason?: string | null }) {
+	// Lifting it here would leave the teacher record inactive: the school
+	// reactivates them on its Staff page, which clears this ban too.
+	if (target.banReason === SCHOOL_DEACTIVATION_REASON)
+		return "Their school deactivated them. The school can reactivate them on its Staff page.";
+	return null;
+}
+
 /** Why `target` can't be given `role`, or null. */
 export function roleDenialReason(target: Target, role: TUserRole) {
 	if (SCHOOL_ROLES.includes(role) && !target.schoolId)

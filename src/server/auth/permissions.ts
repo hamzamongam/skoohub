@@ -1,37 +1,29 @@
 import { createAccessControl } from "better-auth/plugins/access";
-import { adminAc, defaultStatements } from "better-auth/plugins/admin/access";
+import { defaultStatements } from "better-auth/plugins/admin/access";
 
 /**
- * Permission table for the Better Auth admin plugin. Add app resources here
- * and grant them per role below. Check a permission on the server with:
- *   auth.api.userHasPermission({ body: { userId, permissions: { student: ["create"] } } })
+ * Permissions for the Better Auth admin plugin, and nothing else.
  *
- * The API's own role checks live on each router (requireRole, see
- * src/config/roles.ts); these entries describe the same rules for Better Auth.
+ * The app's own role rules are NOT here: they live in the oRPC routers
+ * (requireRole, src/config/roles.ts), the teaching scope
+ * (features/teacher/domain/teaching.policy.ts) and user.policy.ts.
+ *
+ * Better Auth checks this table only when an admin call carries a session:
+ * the super admin's calls in features/user/domain/user.admin-api.ts. Server
+ * calls without headers (creating teacher and student accounts) skip it, and
+ * the admin HTTP routes are disabled (see ADMIN_HTTP_PATHS in ./index.ts).
+ * So each role gets only what those calls need.
  */
-const statement = {
-	...defaultStatements,
-	school: ["create", "list", "update", "delete"],
-	student: ["create", "list", "update", "delete"],
-} as const;
-
-export const ac = createAccessControl(statement);
+export const ac = createAccessControl(defaultStatements);
 
 export const roles = {
-	/** Signed up, no school yet: may only create one. */
-	user: ac.newRole({ school: ["create"], user: [], session: [] }),
+	user: ac.newRole({ user: [], session: [] }),
 	student: ac.newRole({ user: [], session: [] }),
-	teacher: ac.newRole({ student: ["list"], user: [], session: [] }),
-	schoolAdmin: ac.newRole({
-		school: ["list", "update"],
-		student: ["create", "list", "update", "delete"],
-		user: [],
-		session: [],
-	}),
-	/** Platform operator: every school and user. */
+	teacher: ac.newRole({ user: [], session: [] }),
+	schoolAdmin: ac.newRole({ user: [], session: [] }),
+	/** Exactly what UserAdminApi calls: create, setRole, ban/unban, revokeSessions. */
 	superAdmin: ac.newRole({
-		school: ["create", "update", "delete", "list"],
-		student: ["create", "update", "delete", "list"],
-		...adminAc.statements,
+		user: ["create", "set-role", "ban"],
+		session: ["revoke"],
 	}),
 };

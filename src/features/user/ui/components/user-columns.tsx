@@ -30,6 +30,7 @@ import {
 	canManageUser,
 	inviteDenialReason,
 	roleDenialReason,
+	unbanDenialReason,
 } from "../../domain/user.policy";
 import type { TCreatableRole, TManagedUser } from "../../domain/user.schema";
 import { ROLE_STYLES, SETTABLE_ROLE_OPTIONS } from "./user-options";
@@ -155,6 +156,7 @@ function ActionsCell({
 			/>
 		);
 	const banDenial = banDenialReason(asTarget(user));
+	const unbanDenial = unbanDenialReason(user);
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger
@@ -186,7 +188,11 @@ function ActionsCell({
 					Sign out everywhere
 				</DropdownMenuItem>
 				{user.banned ? (
-					<DropdownMenuItem onClick={() => onUnban(user)}>
+					<DropdownMenuItem
+						disabled={Boolean(unbanDenial)}
+						title={unbanDenial ?? undefined}
+						onClick={() => onUnban(user)}
+					>
 						<UserCheck />
 						Lift ban
 					</DropdownMenuItem>

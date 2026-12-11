@@ -178,6 +178,16 @@ describe("UserService", () => {
 		expect(api.revokeSessions).toHaveBeenCalledWith("u1", headers);
 	});
 
+	it("won't lift a ban the school set by deactivating a teacher", async () => {
+		repo.findById.mockResolvedValue(
+			row({ banned: true, banReason: "Deactivated by school" }),
+		);
+		await expect(service.unban(actor, "u1", headers)).rejects.toThrow(
+			BadRequestError,
+		);
+		expect(api.unbanUser).not.toHaveBeenCalled();
+	});
+
 	it("reports unknown users as not found", async () => {
 		repo.findById.mockResolvedValue(null);
 		await expect(service.unban(actor, "nope", headers)).rejects.toThrow(

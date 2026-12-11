@@ -21,8 +21,9 @@ export type TeacherRow = Prisma.TeacherGetPayload<{
 	select: typeof teacherSelect;
 }>;
 
-/** Ban reason this app sets when a school deactivates a teacher. */
-export const SCHOOL_DEACTIVATION_REASON = "Deactivated by school";
+import { SCHOOL_DEACTIVATION_REASON } from "@/features/user/domain/user.policy";
+
+export { SCHOOL_DEACTIVATION_REASON };
 
 /**
  * Teacher rows whose account is still a teacher. A super admin can move a

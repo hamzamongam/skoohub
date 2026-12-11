@@ -17,6 +17,7 @@ import {
 	inviteDenialReason,
 	manageDenialReason,
 	roleDenialReason,
+	unbanDenialReason,
 } from "./user.policy";
 import type { ManagedUserRow, UserRepository } from "./user.repo";
 import type {
@@ -166,7 +167,9 @@ export class UserService {
 	}
 
 	async unban(actor: Actor, id: string, headers: Headers) {
-		await this.getTarget(actor, id);
+		const target = await this.getTarget(actor, id);
+		const denial = unbanDenialReason(target);
+		if (denial) throw new BadRequestError(denial);
 		await this.adminApi.unbanUser(id, headers);
 		logger.info({ userId: id, by: actor.id }, "User unbanned");
 		return this.getOrThrow(id);

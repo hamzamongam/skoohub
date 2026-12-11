@@ -5,6 +5,8 @@ import {
 	canManageUsers,
 	manageDenialReason,
 	roleDenialReason,
+	SCHOOL_DEACTIVATION_REASON,
+	unbanDenialReason,
 } from "./user.policy";
 
 const superAdmin = { id: "sa", role: "superAdmin" as const };
@@ -37,6 +39,14 @@ describe("user policy", () => {
 		).toBeNull();
 		expect(roleDenialReason(member, "superAdmin")).toBeNull();
 		expect(roleDenialReason(member, "user")).toBeNull();
+	});
+
+	it("leaves school deactivations to the school", () => {
+		expect(
+			unbanDenialReason({ banReason: SCHOOL_DEACTIVATION_REASON }),
+		).toMatch(/Staff page/);
+		expect(unbanDenialReason({ banReason: "Spam" })).toBeNull();
+		expect(unbanDenialReason({ banReason: null })).toBeNull();
 	});
 
 	it("keeps school members in a school role", () => {
