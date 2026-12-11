@@ -51,10 +51,17 @@ export function DataTable<TData extends RowData>({
 		React.useState<ColumnVisibilityState>({});
 	const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
 
+	// New rows (search, refetch, delete) drop the old selection, so a stale
+	// tick can never point at a different record.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: reset on new data
+	React.useEffect(() => setRowSelection({}), [data]);
+
 	const table = useTable({
 		features: clientTableFeatures,
 		data,
 		columns,
+		// Select by record id, not row position
+		getRowId: (row) => (row as { id: string }).id,
 		onSortingChange: setSorting,
 		onColumnFiltersChange: setColumnFilters,
 		onColumnVisibilityChange: setColumnVisibility,
@@ -111,6 +118,7 @@ export function DataTable<TData extends RowData>({
 										.getFilteredSelectedRowModel()
 										.rows.map((r) => (r.original as { id: string }).id);
 									onBulkDelete(ids);
+									setRowSelection({});
 								}}
 								className="flex items-center justify-center p-2 rounded-xl hover:bg-white/10 transition-colors text-rose-400"
 							>

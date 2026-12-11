@@ -51,13 +51,16 @@ export class ClassService {
 		schoolId: string,
 	) {
 		// Only classes of the caller's school may be changed
-		await this.getOwnedOrThrow(id, schoolId);
+		const current = await this.getOwnedOrThrow(id, schoolId);
 		// The form sends "" for "no class teacher"
 		const patch =
 			"classTeacherId" in data
 				? { ...data, classTeacherId: data.classTeacherId || null }
 				: data;
-		await this.assertCanBeClassTeacher(patch.classTeacherId, schoolId, id);
+		// Only a new class teacher is checked, so a class whose teacher was
+		// deactivated can still be edited.
+		if (patch.classTeacherId !== current.classTeacherId)
+			await this.assertCanBeClassTeacher(patch.classTeacherId, schoolId, id);
 		const result = await this.repo.update(id, patch);
 		return this.format(result, WHOLE_SCHOOL);
 	}

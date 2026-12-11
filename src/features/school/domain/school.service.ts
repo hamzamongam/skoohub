@@ -148,6 +148,12 @@ export class SchoolService {
 		return toSuccessResponse(school, "School created successfully");
 	}
 
+	/** Removes a school (used to undo a sign-up that failed half way). */
+	async delete(id: string) {
+		await this.repo.delete(id);
+		logger.warn({ schoolId: id }, "School deleted");
+	}
+
 	/**
 	 * Retrieves a school by its ID.
 	 * @param id - The unique ID of the school.

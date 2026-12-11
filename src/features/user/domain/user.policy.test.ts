@@ -38,4 +38,12 @@ describe("user policy", () => {
 		expect(roleDenialReason(member, "superAdmin")).toBeNull();
 		expect(roleDenialReason(member, "user")).toBeNull();
 	});
+
+	it("keeps school members in a school role", () => {
+		const inSchool = { ...member, role: "teacher" as const, schoolId: "s1" };
+		expect(roleDenialReason(inSchool, "user")).toMatch(/belongs to a school/);
+		expect(roleDenialReason(inSchool, "superAdmin")).toMatch(
+			/belongs to a school/,
+		);
+	});
 });

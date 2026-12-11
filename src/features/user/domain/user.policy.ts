@@ -41,6 +41,10 @@ export function banDenialReason(target: Target): string | null {
 export function roleDenialReason(target: Target, role: TUserRole) {
 	if (SCHOOL_ROLES.includes(role) && !target.schoolId)
 		return "This user isn't linked to a school, so they can't have a school role";
+	// A school member moved to "user" or "superAdmin" would keep their schoolId
+	// and get stuck at school setup, which refuses accounts that have a school.
+	if (!SCHOOL_ROLES.includes(role) && target.schoolId)
+		return "This user belongs to a school, so they need a school role";
 	return null;
 }
 

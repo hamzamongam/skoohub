@@ -25,7 +25,10 @@ export const CreateSchoolProfileSchema = z.object({
 	schoolName: z.string().min(3, "School name is required"),
 	logo: z.string().optional(),
 	address: z.string().optional(),
-	website: z.string().url("Invalid website URL").optional().or(z.literal("")),
+	website: z
+		.url({ protocol: /^https?$/, message: "Enter a full http(s) URL" })
+		.optional()
+		.or(z.literal("")),
 });
 
 /** The user fields exposed to the client (never the raw Better Auth session). */

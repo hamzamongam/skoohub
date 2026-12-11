@@ -190,7 +190,7 @@ export class AuthService {
 		if (!(await this.repo.claimSchoolAdmin(userId)))
 			throw new ConflictError("This account already has a school");
 
-		let school: Awaited<ReturnType<SchoolService["create"]>>;
+		let school: Awaited<ReturnType<SchoolService["create"]>> | undefined;
 		try {
 			// 2. Create the school
 			school = await this.schoolService.create({
@@ -203,6 +203,8 @@ export class AuthService {
 			// 3. Link the user to it as its admin (owner)
 			await this.repo.linkUserToSchool(userId, school.data.id, "schoolAdmin");
 		} catch (err) {
+			// Undo both steps so no admin-less school is left behind
+			if (school) await this.schoolService.delete(school.data.id);
 			await this.repo.releaseSchoolAdmin(userId);
 			throw err;
 		}

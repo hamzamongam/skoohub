@@ -99,6 +99,8 @@ export const auth = betterAuth({
 		enabled: true,
 		minPasswordLength: 8,
 		requireEmailVerification: true,
+		// A reset ends every existing session (e.g. a stolen one)
+		revokeSessionsOnPasswordReset: true,
 		async sendResetPassword({ user, token }) {
 			// Invitation while unverified, reset after (server/auth/password-link.ts).
 			await emailPasswordLink(user, token);
